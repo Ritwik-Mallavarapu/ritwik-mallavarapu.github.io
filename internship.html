@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Research Internship at Entra Innovations — Ritwik Mallavarapu</title>
+<meta name="description" content="Everything Ritwik Mallavarapu did as a research intern at Entra Innovations (IIT Dharwad): tyre-sensor radio capture, a RISC-V TPMS receiver SoC on an FPGA, TinyML, energy harvesting and research papers.">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0B'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%23FF2B2B'%3ERM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.ihero{min-height:100svh;padding:120px var(--pad) 40px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.ihero .t{font-size:clamp(52px,11vw,180px);font-weight:800;letter-spacing:-.06em;line-height:.84}
+.ihero .t .serif{font-weight:400;color:var(--red)}
+.ihero .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;border-top:1px solid var(--line);padding-top:20px}
+.ihero .facts b{display:block;font-weight:600;font-size:17px}
+.ihero .facts span{font-size:14px;color:var(--muted)}
+@media(max-width:820px){.ihero .facts{grid-template-columns:1fr 1fr}}
+
+/* explainer */
+.explain{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(30px,5vw,80px);align-items:center}
+@media(max-width:900px){.explain{grid-template-columns:1fr}}
+.flow{width:100%;height:auto}
+.flow .wave{stroke-dasharray:6 10;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-32}}
+.flow .pulse{animation:pulse 2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{50%{opacity:.35}}
+
+/* stats band */
+.band{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--nline)}
+.band div{padding:clamp(24px,3vw,44px) var(--pad);border-right:1px solid var(--nline)}
+.band div:last-child{border-right:0}
+.band b{font-size:clamp(40px,5.6vw,84px);font-weight:700;letter-spacing:-.05em;line-height:1;display:block}
+.band small{font-size:14.5px;color:var(--nmuted);display:block;margin-top:8px;max-width:240px}
+@media(max-width:820px){.band{grid-template-columns:1fr 1fr}.band div:nth-child(2){border-right:0}.band div{border-bottom:1px solid var(--nline)}}
+
+/* chapters */
+.chapters{display:grid;grid-template-columns:260px 1fr;gap:clamp(30px,5vw,80px);align-items:start}
+@media(max-width:980px){.chapters{grid-template-columns:1fr}.toc{display:none}}
+.toc{position:sticky;top:96px;display:flex;flex-direction:column;gap:2px}
+.toc a{display:flex;gap:12px;padding:8px 0;color:var(--muted);font-size:15px;transition:color .3s,padding .3s}
+.toc a span{font:500 12px var(--mono);padding-top:3px;width:22px}
+.toc a.on{color:var(--ink);padding-left:8px}
+.toc a.on span{color:var(--red)}
+.toc .bar{height:2px;background:var(--line);margin-top:18px;position:relative;overflow:hidden}
+.toc .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--red)}
+.ch{padding:clamp(40px,6vw,80px) 0;border-top:1px solid var(--line)}
+.ch:first-child{border-top:0;padding-top:0}
+.ch .n{font:500 13px var(--mono);color:var(--red);letter-spacing:.08em}
+.ch h3{font-size:clamp(34px,4.6vw,68px);font-weight:700;letter-spacing:-.045em;line-height:.95;margin:12px 0 20px}
+.ch .plain{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.2vw,32px);line-height:1.25;max-width:820px;padding-left:20px;border-left:3px solid var(--blue)}
+.ch .plain small{display:block;font:500 11px var(--mono);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#7F9BFF;margin-bottom:8px}
+.ch .did{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px);margin-top:34px}
+@media(max-width:760px){.ch .did{grid-template-columns:1fr}}
+.ch h5{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.ch ul{list-style:none;display:grid;gap:10px;font-size:16.5px;color:#d6d5d0}
+.ch li{padding-left:22px;position:relative}
+.ch li::before{content:"";position:absolute;left:0;top:.68em;width:10px;height:2px;background:var(--red)}
+.result{border-radius:18px;padding:22px;background:var(--paper2);border:1px solid var(--line)}
+.result.blue{background:var(--blue);border-color:transparent;color:#fff}
+.result.blue h5{color:#D5DEFF}
+.result.blue ul{color:#fff}
+.result.blue li::before{background:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.ch .visbox{height:240px;border-radius:18px;overflow:hidden;background:#111113;border:1px solid var(--line);margin-top:30px;position:relative}
+.ch .visbox canvas{position:absolute;inset:0}
+.ch .visbox .cap{position:absolute;left:16px;bottom:12px;font:500 12px var(--mono);color:var(--muted)}
+
+/* packet anatomy */
+.packet{display:flex;margin-top:30px;border-radius:14px;overflow:hidden;border:1px solid var(--line);font-family:var(--mono)}
+.packet button{flex:var(--f);padding:16px 12px;text-align:left;border-right:1px solid #0000002a;transition:filter .2s;min-width:0}
+.packet button:last-child{border-right:0}
+.packet button:hover,.packet button.on{filter:brightness(1.15)}
+.packet b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.packet code{display:block;font-size:clamp(13px,1.4vw,18px);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-exp{margin-top:14px;font-size:16px;color:#d6d5d0;min-height:3em}
+.pk-exp b{color:var(--ink)}
+
+/* rssi compare */
+.rssi{display:grid;gap:12px;margin-top:30px}
+.rssi .r{display:grid;grid-template-columns:170px 1fr 90px;gap:14px;align-items:center;font-size:15px}
+.rssi .track{height:16px;border-radius:999px;background:#ffffff10;overflow:hidden}
+.rssi .track i{display:block;height:100%;border-radius:inherit;width:0;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.rssi.in .track i{width:var(--w)}
+.rssi .val{font-family:var(--mono);text-align:right}
+@media(max-width:600px){.rssi .r{grid-template-columns:1fr 70px}.rssi .track{grid-column:1/-1;order:3}}
+
+/* SoC diagram */
+.soc{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:30px}
+.soc .blk{border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;background:var(--paper2);transition:background .3s,border-color .3s,transform .3s;min-height:92px;display:flex;flex-direction:column;justify-content:space-between}
+.soc .blk b{font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.15}
+.soc .blk span{font:500 11px var(--mono);color:var(--muted);letter-spacing:.06em}
+.soc .blk:hover,.soc .blk.on{border-color:var(--red);transform:translateY(-3px)}
+.soc .cpu{grid-column:2/4;grid-row:1/3;background:var(--blue);border-color:transparent;color:#fff}
+.soc .cpu span{color:#D5DEFF}
+.soc .cpu b{font-size:26px}
+.soc .bus{grid-column:1/-1;text-align:center;padding:10px;border-radius:10px;background:repeating-linear-gradient(90deg,#ffffff14 0 12px,transparent 12px 20px);font:500 12px var(--mono);letter-spacing:.12em;color:var(--muted);border:1px dashed var(--line)}
+@media(max-width:700px){.soc{grid-template-columns:1fr 1fr}.soc .cpu{grid-column:1/-1;grid-row:auto}}
+.soc-exp{margin-top:16px;padding:18px 20px;border-radius:14px;border:1px solid var(--line);font-size:16px;color:#d6d5d0;min-height:84px}
+.soc-exp b{color:var(--ink)}
+
+/* broke/fixed */
+.fixes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:980px){.fixes{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.fixes{grid-template-columns:1fr}}
+.fix{border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;background:var(--paper2)}
+.fix .p{font-size:18px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+.fix .p::before{content:"✕ problem";display:block;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.fix .s{font-size:15.5px;color:#cfcec9;border-top:1px dashed var(--line);padding-top:14px}
+.fix .s::before{content:"✓ fix";display:block;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#7F9BFF;margin-bottom:8px}
+
+/* skills */
+.skillgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:900px){.skillgrid{grid-template-columns:1fr 1fr}}
+.sg{border-top:2px solid #fff;padding-top:16px}
+.sg h4{font-size:20px;font-weight:600;margin-bottom:12px}
+.sg div{display:flex;flex-wrap:wrap;gap:6px}
+.sg span{font-size:14px;padding:6px 11px;border-radius:999px;border:1px solid var(--nline)}
+
+.packet button{min-width:0}
+@media(max-width:980px){.toc{display:none!important}}
+@media(max-width:600px){.packet{flex-wrap:wrap}.packet button{flex:1 1 45%;border-bottom:1px solid #0000002a}}
+.nextup{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.nextup{grid-template-columns:1fr}}
+.nextup > div{border-radius:var(--r);padding:clamp(24px,3vw,40px);border:1px solid var(--line);background:var(--paper2)}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="assets/main.js" defer></script>
+</head>
+<body>
+<div class="preloader" aria-hidden="true"><div class="pl-top label"><span>Ritwik Mallavarapu</span><span>Internship</span></div><div class="label" style="color:var(--muted)">Loading the log…</div><div class="pl-count">000</div><div class="pl-bar"></div></div>
+<div class="cursor"><span></span></div>
+
+<header class="header">
+  <a href="index.html" class="logo">RM<span class="serif" style="font-size:20px">©</span></a>
+  <nav><a href="index.html">Home</a><a href="#story">The story</a><a href="#chapters">Chapters</a><a href="#fixes">Debugging</a><a href="#skills">Skills</a></nav>
+  <a href="index.html#contact" class="cta">Let's talk</a>
+  <button class="menu-btn">Menu</button>
+</header>
+<div class="mobile-menu"><a href="index.html">Home</a><a href="#story">Story</a><a href="#chapters">Chapters</a><a href="#fixes">Debugging</a><a href="#skills">Skills</a></div>
+
+<!-- HERO -->
+<section class="ihero">
+  <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+    <a href="index.html" class="label" data-cursor="back">← Back home</a>
+    <span class="pill"><span class="dot live"></span> Research Internship · 2026</span>
+  </div>
+  <h1 class="t" data-split="now" data-delay=".1">Entra<br><span class="serif">Innovations</span></h1>
+  <div>
+    <p class="lead" data-reveal data-delay=".4" style="max-width:780px;font-size:clamp(20px,2vw,28px);margin-bottom:34px">I spent my internship teaching hardware to <span class="serif" style="color:var(--red)">listen</span> to the radio sensors inside car tyres, and then using tyre data to do real research.</p>
+    <div class="facts" data-reveal data-delay=".5">
+      <div><b>Entra Innovations</b><span>Incubated at IIT Dharwad</span></div>
+      <div><b>Dr. Nagaveni S</b><span>Supervisor · EECE, IIT Dharwad</span></div>
+      <div><b>Research Intern</b><span>Hardware, RF, embedded &amp; research</span></div>
+      <div><b>Focus</b><span>Tyre-pressure monitoring systems (TPMS)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY / EXPLAINER -->
+<section class="sec wrap" id="story">
+  <div class="explain">
+    <div>
+      <div class="label muted" style="margin-bottom:22px">( The idea in 30 seconds )</div>
+      <h2 class="h-l" data-split>How a tyre<br><span class="serif accent">talks</span></h2>
+      <p class="lead muted" style="margin-top:24px" data-reveal>Modern cars have a small sensor inside every tyre. Every so often it sends a short radio burst at <b style="color:var(--ink)">433.92 MHz</b> saying "my pressure is X, my temperature is Y". A receiver in the car catches it and warns the driver if something is wrong.</p>
+      <p class="lead muted" style="margin-top:16px" data-reveal>Nobody publishes how these bursts are coded. My job was to <b style="color:var(--ink)">catch them, understand them, and build a receiver that can be reprogrammed for any sensor.</b></p>
+    </div>
+    <svg class="flow" viewBox="0 0 640 380" role="img" aria-label="Tyre sensor sends radio waves to a receiver chip, which shows pressure and temperature">
+      <g font-family="JetBrains Mono" font-size="12" fill="#8E8D89">
+        <!-- tyre -->
+        <circle cx="90" cy="190" r="72" fill="#1c1c1f" stroke="#333" stroke-width="10"/>
+        <circle cx="90" cy="190" r="40" fill="#0A0A0B"/>
+        <rect x="108" y="150" width="22" height="14" rx="3" fill="#FF2B2B" class="pulse"/>
+        <text x="40" y="292">1 · sensor in tyre</text>
+        <!-- waves -->
+        <path class="wave" d="M150 170 Q 200 120 250 170 T 350 170" fill="none" stroke="#FF2B2B" stroke-width="2.5"/>
+        <path class="wave" d="M150 200 Q 200 250 250 200 T 350 200" fill="none" stroke="#FF2B2B" stroke-width="2.5" style="animation-delay:-.4s"/>
+        <text x="190" y="120">2 · 433.92 MHz burst</text>
+        <!-- receiver -->
+        <rect x="360" y="120" width="130" height="140" rx="14" fill="#1D4BFF"/>
+        <text x="374" y="150" fill="#fff" font-size="13">RECEIVER</text>
+        <text x="374" y="172" fill="#D5DEFF">CC1101 radio</text>
+        <text x="374" y="192" fill="#D5DEFF">+ FPGA SoC</text>
+        <text x="374" y="212" fill="#D5DEFF">+ RISC-V CPU</text>
+        <line x1="425" y1="120" x2="425" y2="90" stroke="#1D4BFF" stroke-width="3"/><circle cx="425" cy="86" r="5" fill="#1D4BFF"/>
+        <text x="360" y="292">3 · my hardware decodes it</text>
+        <!-- display -->
+        <path d="M495 190 H 520" stroke="#F3F2EE" stroke-width="2" stroke-dasharray="4 4"/>
+        <rect x="525" y="140" width="105" height="100" rx="12" fill="none" stroke="#F3F2EE" stroke-width="1.5"/>
+        <text x="540" y="180" fill="#F3F2EE" font-size="22" font-family="Bricolage Grotesque" font-weight="700">32 psi</text>
+        <text x="540" y="210" fill="#F3F2EE" font-size="18" font-family="Bricolage Grotesque">41 °C</text>
+        <text x="520" y="292">4 · readable data</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="dark">
+  <div class="band">
+    <div><b data-count="433.92" data-dec="2">0</b><small>MHz radio band I captured and decoded</small></div>
+    <div><b data-count="2">0</b><small>RISC-V system-on-chip designs for the PYNQ-Z2 FPGA</small></div>
+    <div><b data-count="4.8" data-dec="1">0</b><small>kBaud: speed of the first packet I decoded bit by bit</small></div>
+    <div><b data-count="3">0</b><small>papers &amp; posters in progress with IIT Dharwad</small></div>
+  </div>
+</section>
+
+<!-- CHAPTERS -->
+<section class="sec wrap" id="chapters">
+  <div class="sec-top">
+    <h2 class="h-l" data-split>Everything I did,<br><span class="serif accent">chapter by chapter</span></h2>
+    <p class="lead muted" data-reveal>In the order it happened. Each chapter starts with a plain-words version.</p>
+  </div>
+  <div class="chapters">
+    <nav class="toc" id="toc"></nav>
+    <div id="chs"></div>
+  </div>
+</section>
+
+<!-- DEBUGGING -->
+<section class="sec wrap" id="fixes" style="padding-top:0">
+  <div class="sec-top">
+    <h2 class="h-l" data-split>Things that broke<br><span class="serif accent">&amp; how I fixed them</span></h2>
+    <p class="lead muted" data-reveal>Hardware rarely works the first time. These are the problems I'm proudest of getting past.</p>
+  </div>
+  <div class="fixes" id="fixgrid"></div>
+</section>
+
+<!-- SKILLS -->
+<section class="dark sec" id="skills">
+  <div class="wrap">
+    <div class="sec-top"><h2 class="h-l" data-split>What I can<br><span class="serif">do now</span></h2><p class="lead" style="color:#D5DEFF" data-reveal>Skills I used for real, not just read about.</p></div>
+    <div class="skillgrid">
+      <div class="sg" data-reveal><h4>Digital hardware</h4><div><span>Verilog</span><span>Vivado 2025.1</span><span>VIO / ILA debug</span><span>SoC integration</span><span>APB bus</span><span>Simulation</span><span>JTAG</span></div></div>
+      <div class="sg" data-reveal data-delay=".06"><h4>RF &amp; embedded</h4><div><span>CC1101</span><span>2-FSK / OOK</span><span>SPI</span><span>Arduino Nano 33 BLE</span><span>ESP32</span><span>BLE</span><span>RISC-V C firmware</span></div></div>
+      <div class="sg" data-reveal data-delay=".12"><h4>Software &amp; data</h4><div><span>Python</span><span>Tcl scripting</span><span>Web dashboards</span><span>TinyML</span><span>GPS / map data</span><span>Colab pipelines</span></div></div>
+      <div class="sg" data-reveal data-delay=".18"><h4>Research</h4><div><span>AUTO</span><span>XPPAUT</span><span>COCO</span><span>MATCONT</span><span>Mathematica</span><span>LaTeX / Overleaf</span><span>Systematic reviews</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEXT -->
+<section class="sec wrap">
+  <div class="sec-top"><h2 class="h-l" data-split>What<br><span class="serif accent">comes next</span></h2></div>
+  <div class="nextup">
+    <div data-reveal><span class="label accent">Idea in progress</span><h3 class="h-m" style="margin:12px 0">Fair weighing for farmers</h3><p class="muted">Sugarcane farmers are often cheated at biased weighbridges. I'm exploring whether a tractor trolley's load can be estimated from its tyre-pressure sensors instead.</p></div>
+    <div data-reveal data-delay=".08"><span class="label accent">Experiment</span><h3 class="h-m" style="margin:12px 0">On-road loading test</h3><p class="muted">A Tata Tiago driven with known loads added step by step, to test how well tyre data tracks the weight a vehicle is carrying.</p></div>
+  </div>
+  <div style="margin-top:60px;display:flex;gap:12px;flex-wrap:wrap">
+    <a href="index.html" class="btn line" data-magnetic>← Back to portfolio</a>
+    <a href="index.html#contact" class="btn solid" data-magnetic>Talk to me about it <span class="arr">→</span></a>
+  </div>
+</section>
+
+<footer class="footer"><span>© <span data-year></span> Ritwik Mallavarapu</span><span class="mono">Entra Innovations internship log</span></footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+const CH = [
+  { id: "radio", title: "Getting two radios to talk", plain: "Before listening to a car, I made sure I could send a message from one radio and receive it on another.",
+    did: ["Built a link between two CC1101 433 MHz radio modules: an Arduino Uno transmitting, an Arduino Nano 33 BLE receiving", "Level-shifted the Uno's 5 V signals down to the radio's 3.3 V with resistor dividers", "Tuned both to exactly 433.92 MHz and sent a \"hi\" packet"],
+    res: ["The \"hi\" packet arrived: proof the radios, wiring and settings were right"], tags: ["CC1101", "Arduino", "SPI", "433.92 MHz"], vis: ["ook", "the kind of on/off radio signal tyre sensors send"] },
+  { id: "capture", title: "Listening to a real car", plain: "I sat in a moving car with my receiver and recorded the tyre sensors talking.",
+    did: ["Took the Nano 33 BLE + CC1101 receiver into a Mahindra XUV 3XO with factory tyre sensors", "Wrote a raw-capture mode: when signal strength jumps above −70 dBm it records the burst and prints every pulse width in microseconds", "Worked out the sensor's settings with no datasheet and no SDR, only the CC1101"],
+    res: ["Real tyre-sensor bursts captured at 433.92 MHz", "Found that the sensor uses on/off keying (OOK)"], tags: ["RF capture", "Reverse engineering", "Embedded C"] },
+  { id: "dashboard", title: "A dashboard to see radio signals", plain: "Radio is invisible, so I built a web page that draws it.",
+    did: ["Python program that talks to the receiver and serves a local web page", "Change frequency and modulation from the browser", "Live signal strength (RSSI), pulse widths, decoded bits, byte counts and graphs", "Every transmission saved to a CSV with proper column titles"],
+    res: ["A tool I used for every later experiment"], tags: ["Python", "Web", "Data logging"], vis: ["rssi", "live signal strength, like the dashboard shows"] },
+  { id: "emulator", title: "Faking a tyre sensor", plain: "I recorded the real sensor's signal and played it back from my own board. The car's receiver couldn't tell the difference.",
+    did: ["ESP32 DevKit V1 + CC1101 transmitting at 433.92 MHz", "Replays the captured OOK waveform when you press a button", "Dropped a library that kept failing (error −5) and drove the radio's registers directly instead"],
+    res: ["A repeatable test sensor, so I don't need to drive a car to test a receiver"], tags: ["ESP32", "OOK", "Register-level code"] },
+  { id: "fpga", title: "The FPGA receiver", plain: "I moved the receiver onto an FPGA, a chip you can rewire with code, so the hardware itself could be redesigned.",
+    did: ["Brought up a PYNQ-Z2 (Zynq-7020) using only JTAG: no SD card, no operating system", "Wrote a Verilog SPI controller to configure and read the CC1101", "Debugged it live with Vivado's VIO and ILA, scripted in Tcl", "Made every radio setting changeable at runtime, not hard-coded", "Ran two radios at once: one for 2-FSK, one for OOK"],
+    res: ["Chip identity read back correctly (PARTNUM 0x00, VERSION 0x14)", "First on-air packet decoded from an ILA capture: see the anatomy below"], tags: ["Verilog", "Vivado", "Tcl", "Zynq-7020"], packet: true, rssi: true },
+  { id: "cpu", title: "A RISC-V computer inside the FPGA", plain: "I put a small processor into the FPGA so the receiver could be controlled by software, like a real chip.",
+    did: ["Integrated the open-source PicoRV32 RISC-V CPU with RAM, a debug console and LEDs", "First test program written by hand in machine code; it printed \"Hi\" and echoed keys", "Then a proper C toolchain: RV32IM firmware built with xPack GCC and one build script", "No USB-serial cable, so the console runs through the VIO over JTAG", "Final version runs stand-alone, showing results on the board's LEDs"],
+    res: ["Banner printed, hardware multiply/divide results checked correct", "Keys typed on the console drove the LEDs"], tags: ["RISC-V", "C", "GCC", "SoC"], vis: ["fpga", "logic cells switching inside the FPGA"] },
+  { id: "soc", title: "A complete TPMS receiver SoC", plain: "I designed every block a real tyre-receiver chip needs, so it could later be turned into actual silicon. Tap a block to see what it does.",
+    did: ["PicoRV32 CPU connected to peripherals through an APB bridge", "433 MHz receiver, 125 kHz low-frequency transmitter (to wake sensors), 12-bit ADC, power manager and clock generation", "Frame format (modulation, rate, layout) is reprogrammable, so it works with unknown sensors", "Built for thorough simulation and FPGA testing, with outputs read over JTAG"],
+    res: ["Published on GitHub with the issues I hit and how I debugged each one"], tags: ["SoC architecture", "APB", "Verification"], soc: true,
+    link: ["Open the repository", "https://github.com/Ritwik-Mallavarapu/Complete-TPMS-Receiver-SoC-on-PYNQ-Z2-FPGA"] },
+  { id: "tinyml", title: "Tyre data & TinyML", plain: "I collected real tyre data from a car and built a small AI model meant to spot problems and road types.",
+    did: ["Logged pressure and temperature from all four tyres of a Tata Tiago, with GPS speed and position", "Labelled road types from GPS using offline map data (when online map servers were blocked)", "Loaded about 330 kg of sand into the car to see the load appear in tyre pressure", "Model targets: slow leak, puncture, over/under-inflation, sensor fault and road type, sized for an Arduino Nano 33 BLE", "Also built a model on synthetic data for road type and tyre imbalance"],
+    res: ["A proof of concept, with a clear path to a bigger labelled dataset with motion (IMU) data"], tags: ["TinyML", "Python", "GPS", "Data cleaning"], vis: ["tyre", "pressure readings from a rolling tyre"] },
+  { id: "piezo", title: "Can a tyre power its own sensor?", plain: "Tyre sensors run on batteries. I tested whether a piezo strip squeezed by the rolling tyre could make enough power instead.",
+    did: ["Piezo element inside the tyre, connected to an Arduino Nano 33 BLE Sense Rev2", "Measures harvested power, plus pressure, temperature and motion", "Sends everything over Bluetooth to a Python dashboard with Excel export"],
+    res: ["A rig focused on measuring harvested power as accurately as possible"], tags: ["Energy harvesting", "BLE", "Sensors"], vis: ["piezo", "piezo pulses charging a store"] },
+  { id: "research", title: "Writing the research", plain: "Hardware tells you what happens. Maths and literature explain why. I worked on both.",
+    did: ["Tyre-vibration paper for Applied Physics Letters: one nonlinear model analysed in AUTO, XPPAUT, COCO and MATCONT, results compared", "Systematic review \"Influence of Road Type on Tyre Wear\", prepared for IEEE Transactions on Intelligent Vehicles", "Automated literature pipeline in Colab using Crossref, OpenAlex and Semantic Scholar to find, verify and rank sources"],
+    res: ["Co-authored with Dr. Nagaveni S and colleagues at IIT Dharwad"], tags: ["Bifurcation analysis", "LaTeX", "Literature review"], vis: ["bifurcation", "a bifurcation diagram: behaviour splitting as a parameter changes"] }
+];
+
+const PACKET = [
+  { k: "Preamble", v: "1010 1010 …", f: 3, bg: "#2a2a2e", fg: "#F3F2EE", e: "<b>Preamble</b>: alternating 1s and 0s. It's a \"wake up, a message is coming\" pattern that lets the receiver lock on to the timing." },
+  { k: "Sync word", v: "2D D4", f: 2, bg: "#1D4BFF", fg: "#fff", e: "<b>Sync word</b>: a fixed pattern that marks exactly where the real data starts. Finding 2D D4 meant my receiver was perfectly aligned." },
+  { k: "Length", v: "02", f: 1, bg: "#3a3a40", fg: "#F3F2EE", e: "<b>Length</b>: how many bytes of data follow. Here, 2." },
+  { k: "Payload", v: "48 69 → \"Hi\"", f: 2.5, bg: "#FF2B2B", fg: "#0A0A0B", e: "<b>Payload</b>: the actual message. 0x48 0x69 is ASCII for \"Hi\". In a tyre sensor this would be the ID, pressure and temperature." },
+  { k: "CRC", v: "✓ valid", f: 1.5, bg: "#F3F2EE", fg: "#0A0A0B", e: "<b>CRC</b>: a checksum. The receiver recomputes it; a match proves no bit was flipped on the way. Mine matched." }
+];
+
+const SOC = [
+  { k: "433 MHz receiver", s: "RF IN", e: "<b>433 MHz receiver</b>: catches the tyre sensor's radio bursts and turns them into bits, with modulation and data rate set by software." },
+  { k: "125 kHz LF transmitter", s: "WAKE-UP", e: "<b>125 kHz LF transmitter</b>: sends a low-frequency signal that can wake a sleeping tyre sensor or ask it to transmit." },
+  { k: "PicoRV32", s: "RISC-V CPU", cpu: true, e: "<b>PicoRV32 RISC-V CPU</b>: the brain. Runs C firmware that configures every block, reads the decoded frames and works out pressure and temperature." },
+  { k: "12-bit ADC", s: "ANALOG IN", e: "<b>12-bit ADC</b>: converts analog voltages (like battery level or a sensor) into numbers the CPU can read." },
+  { k: "Power manager", s: "PMU", e: "<b>Power manager (PMU)</b>: switches blocks on and off to save energy, which matters for anything battery-powered." },
+  { k: "Clock generation", s: "CLK", e: "<b>Clock generation</b>: produces the steady ticks that every block uses to stay in step." },
+  { k: "Frame engine", s: "REPROGRAMMABLE", e: "<b>Frame decoder</b>: the frame layout (preamble, sync, fields) is a setting, not fixed hardware, so new sensors don't need a new chip." },
+  { k: "Debug & output", s: "JTAG · LEDs", e: "<b>Debug &amp; output</b>: results go out over JTAG and onto the board's LEDs, so the whole system can be checked without extra cables." }
+];
+
+const FIXES = [
+  ["The FPGA tools only showed HLS project types, so I couldn't run C on the ARM core.", "Switched to a Vivado-only flow: logic in Verilog, controlled and observed live through VIO and ILA."],
+  ["No SD card for the board, and getting one wasn't possible.", "Did everything over JTAG: bitstreams, debug, and later firmware for my own RISC-V CPU."],
+  ["No USB-serial cable for a console.", "Built the console into the design itself, sending text in and out through the VIO debug core."],
+  ["The radio library returned error −5 and wouldn't transmit.", "Dropped the library and wrote register-level code that drives the CC1101 directly."],
+  ["One ESP32 board refused to program, even with nothing attached.", "Isolated it to the board itself with a second known-good board, and moved on."],
+  ["Map servers for labelling road types were blocked on every network I tried.", "Downloaded an offline road map and labelled the GPS points locally."],
+  ["The tyre sensor came with no documentation at all.", "Captured raw pulse widths and worked out the modulation and timing from the data."]
+];
+
+const { $, $$, esc } = Site;
+$("#toc").innerHTML = CH.map((c, i) => `<a href="#${c.id}"><span>${String(i + 1).padStart(2, "0")}</span>${esc(c.title)}</a>`).join("") + `<div class="bar"><i id="tocbar"></i></div>`;
+$("#chs").innerHTML = CH.map((c, i) => `
+  <article class="ch" id="${c.id}">
+    <div class="n">CHAPTER ${String(i + 1).padStart(2, "0")}</div>
+    <h3 data-split>${esc(c.title)}</h3>
+    <p class="plain" data-reveal><small>In plain words</small>${esc(c.plain)}</p>
+    ${c.packet ? `<div class="packet" id="packet">${PACKET.map((p, k) => `<button style="--f:${p.f};background:${p.bg};color:${p.fg}" data-k="${k}" data-cursor="tap"><b>${p.k}</b><code>${esc(p.v)}</code></button>`).join("")}</div><div class="pk-exp" id="pkexp">Tap a part of the packet to see what it means.</div>` : ""}
+    ${c.soc ? `<div class="soc" id="socmap">${SOC.slice(0, 2).map((b, k) => blk(b, k)).join("")}${blk(SOC[2], 2)}${SOC.slice(3, 5).map((b, k) => blk(b, k + 3)).join("")}<div class="bus">APB BUS — connects the CPU to every block</div>${SOC.slice(5).map((b, k) => blk(b, k + 5)).join("")}</div><div class="soc-exp" id="socexp">Tap a block to see what it does.</div>` : ""}
+    <div class="did">
+      <div><h5>What I did</h5><ul>${c.did.map(d => `<li>${esc(d)}</li>`).join("")}</ul></div>
+      <div>
+        <div class="result ${i % 2 ? "" : "blue"}"><h5>Result</h5><ul>${c.res.map(d => `<li>${esc(d)}</li>`).join("")}</ul></div>
+        ${c.link ? `<a class="btn solid" style="margin-top:16px" href="${esc(c.link[1])}" target="_blank" rel="noopener">${esc(c.link[0])} <span class="arr">→</span></a>` : ""}
+        ${c.rssi ? `<div class="rssi" id="rssi"><h5 style="margin:6px 0 0">Signal strength the FPGA measured</h5>
+          <div class="r"><span>Nothing transmitting</span><div class="track"><i style="--w:8%;background:#3a3a40"></i></div><span class="val">−94 dBm</span></div>
+          <div class="r"><span>Test transmitter nearby</span><div class="track"><i style="--w:92%;background:var(--red)"></i></div><span class="val">−15.5 dBm</span></div>
+          <p class="muted" style="font-size:14px">dBm is a log scale: −15.5 is roughly ten-million times stronger than −94.</p></div>` : ""}
+      </div>
+    </div>
+    ${c.vis ? `<div class="visbox" data-vis-host><canvas data-vis="${c.vis[0]}" aria-hidden="true"></canvas><span class="cap">${esc(c.vis[1])}</span></div>` : ""}
+    <div class="tags">${c.tags.map(t => `<span class="pill">${esc(t)}</span>`).join("")}</div>
+  </article>`).join("");
+function blk(b, k) { return `<button class="blk ${b.cpu ? "cpu" : ""}" data-k="${k}" data-cursor="tap"><span>${esc(b.s)}</span><b>${esc(b.k)}</b></button>`; }
+
+$$("#packet button").forEach(b => b.addEventListener("click", () => { $$("#packet button").forEach(x => x.classList.toggle("on", x === b)); $("#pkexp").innerHTML = PACKET[+b.dataset.k].e; }));
+$$("#socmap .blk").forEach(b => b.addEventListener("click", () => { $$("#socmap .blk").forEach(x => x.classList.toggle("on", x === b)); $("#socexp").innerHTML = SOC[+b.dataset.k].e; }));
+$$("#packet button, #socmap .blk").forEach(b => b.addEventListener("pointerenter", () => b.click()));
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { $("#rssi").classList.add("in"); o.disconnect(); } }, { threshold: .4 }).observe($("#rssi"));
+
+$("#fixgrid").innerHTML = FIXES.map(([p, s], i) => `<div class="fix" data-reveal data-delay="${(i % 3) * .06}"><div class="p">${esc(p)}</div><div class="s">${esc(s)}</div></div>`).join("");
+
+// table of contents: highlight + progress
+(() => {
+  const links = $$("#toc a"), secs = CH.map(c => document.getElementById(c.id)), bar = $("#tocbar"), wrap = $("#chs");
+  addEventListener("scroll", () => {
+    let cur = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .4) cur = i; });
+    links.forEach((a, i) => a.classList.toggle("on", i === cur));
+    const r = wrap.getBoundingClientRect(); bar.style.width = Math.min(100, Math.max(0, (innerHeight * .4 - r.top) / r.height * 100)) + "%";
+  }, { passive: true });
+})();
+});
+</script>
+</body>
+</html>

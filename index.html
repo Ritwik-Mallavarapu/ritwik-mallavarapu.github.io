@@ -1,31 +1,499 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio — Coming Soon</title>
-  <style>
-    body {
-      margin: 0;
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      text-align: center;
-      padding: 1rem;
-    }
-    h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
-    p { color: #94a3b8; max-width: 460px; line-height: 1.6; }
-    a { color: #38bdf8; text-decoration: none; margin-top: 1.5rem; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ritwik Mallavarapu — Electrical Engineer in the making</title>
+<meta name="description" content="Ritwik Mallavarapu builds radio receivers, RISC-V systems on FPGAs and smart-tyre hardware. Research intern at Entra Innovations (IIT Dharwad), incoming Electrical Engineering student at The University of Sydney.">
+<meta name="theme-color" content="#0A0A0B">
+<meta property="og:title" content="Ritwik Mallavarapu — Portfolio">
+<meta property="og:description" content="Radio receivers, RISC-V on FPGAs, smart tyres and research.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="certificates/fpga-development.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0B'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%23FF2B2B'%3ERM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:110px var(--pad) 28px;position:relative;overflow:hidden}
+.hero .meta{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:auto;padding:20px 0 40px}
+.hero .meta .label{line-height:1.7}
+.name{font-weight:800;font-size:calc((100vw - 2 * var(--pad)) / 4.85);line-height:.8;letter-spacing:-.065em;margin-left:-.04em;white-space:nowrap}
+.name .r2{display:flex;align-items:flex-end;gap:2vw}
+.name .r2 .serif{font-weight:400;font-size:.55em;letter-spacing:-.03em;color:var(--red);transform:translateY(-.12em)}
+.hero-bottom{display:grid;grid-template-columns:1.1fr 1fr auto;gap:28px;align-items:end;margin-top:34px}
+.hero-bottom p{font-size:clamp(18px,1.7vw,24px);line-height:1.35;max-width:520px}
+.hero-bottom p b{font-weight:600}
+.hero-signal{height:70px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.badge{width:118px;height:118px;position:relative;display:grid;place-items:center}
+.badge svg{position:absolute;inset:0;animation:spin 14s linear infinite}
+.badge .core{width:44px;height:44px;border-radius:50%;background:var(--red);display:grid;place-items:center;color:#000;font-size:20px;transition:transform .4s}
+.badge:hover .core{transform:scale(1.25) rotate(45deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:860px){.hero-bottom{grid-template-columns:1fr auto}.hero-signal{grid-column:1/-1;order:3}}
+
+/* ---------- manifesto ---------- */
+.manifesto{font-size:clamp(30px,4.6vw,72px);line-height:1.08;letter-spacing:-.035em;font-weight:600;max-width:1300px}
+.manifesto .serif{color:var(--red)}
+.manifesto .blue{color:var(--blue)}
+
+/* ---------- featured internship ---------- */
+.feature{border-radius:var(--r);margin:0 var(--pad);padding:clamp(28px,5vw,72px);position:relative;overflow:hidden}
+.feature canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.45;pointer-events:none}
+.feature .inner{position:relative;z-index:2}
+.feature .h-xl{margin:18px 0 24px}
+.fstats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:clamp(40px,6vw,80px);border-top:1px solid var(--nline)}
+.fstats div{padding:22px 20px 0 0}
+.fstats b{display:block;font-size:clamp(38px,5vw,72px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.fstats small{font-size:14px;color:var(--nmuted);display:block;margin-top:8px;max-width:220px}
+@media(max-width:760px){.fstats{grid-template-columns:1fr 1fr}}
+.fpoints{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.fpoints div{border:1px solid var(--nline);border-radius:18px;padding:20px;background:#ffffff0d}
+.fpoints h4{font-size:19px;font-weight:600;margin-bottom:6px;letter-spacing:-.01em}
+.fpoints p{font-size:15px;color:var(--nmuted);line-height:1.45}
+@media(max-width:900px){.fpoints{grid-template-columns:1fr}}
+
+/* ---------- stacked work cards ---------- */
+.stack{display:flex;flex-direction:column;gap:clamp(24px,4vw,40px)}
+.card{position:sticky;top:clamp(70px,9vh,100px);display:grid;grid-template-columns:1fr 1.05fr;min-height:min(78vh,680px);border-radius:var(--r);overflow:hidden;background:var(--paper2);border:1px solid var(--line);transform-origin:center top;will-change:transform}
+.card .vwrap{position:relative;background:#0f0f11;border-right:1px solid var(--line)}
+.card .vwrap canvas{position:absolute;inset:0}
+.card .num{position:absolute;left:24px;top:20px;font:500 13px var(--mono);color:var(--muted)}
+.card .body{padding:clamp(24px,3.6vw,52px);display:flex;flex-direction:column;gap:18px}
+.card h3{font-size:clamp(30px,3.6vw,54px);font-weight:700;letter-spacing:-.04em;line-height:.98}
+.card .plain{font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.9vw,27px);line-height:1.25;color:var(--ink)}
+.card .plain::before{content:"In plain words — ";font-family:var(--mono);font-style:normal;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:8px}
+.card ul{list-style:none;display:grid;gap:8px;font-size:15.5px;color:#cfcec9}
+.card li{padding-left:22px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:.65em;width:10px;height:2px;background:var(--blue)}
+.card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.card .links{display:flex;gap:10px;flex-wrap:wrap}
+.card.blue-c{background:var(--blue);border-color:transparent}
+.card.blue-c .plain::before{color:#fff}
+.card.blue-c ul{color:#E3E9FF}
+.card.blue-c li::before{background:#fff}
+.card.blue-c .pill{border-color:#ffffff55}
+.card.blue-c .vwrap{background:#1436C9;border-color:#ffffff33}
+@media(max-width:900px){.card{grid-template-columns:1fr;position:relative;top:0;min-height:0}.card .vwrap{height:240px;border-right:0;border-bottom:1px solid var(--line)}}
+
+/* ---------- horizontal journey ---------- */
+.journey{overflow:hidden}
+.jtrack{display:flex;gap:clamp(16px,2vw,28px);padding:0 var(--pad);width:max-content}
+.jpanel{width:min(78vw,560px);min-height:min(66vh,560px);border-radius:var(--r);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;border:1px solid var(--line);background:var(--paper2);flex-shrink:0}
+.jpanel .yr{font-size:clamp(80px,11vw,170px);font-weight:800;letter-spacing:-.07em;line-height:.8}
+.jpanel h4{font-size:clamp(22px,2.2vw,30px);font-weight:600;letter-spacing:-.025em;line-height:1.12;margin:auto 0 14px}
+.jpanel ul{list-style:none;display:grid;gap:8px;font-size:15.5px;color:#cfcec9}
+.jpanel li{display:flex;gap:10px}
+.jpanel li span{color:var(--red);font-family:var(--mono);font-size:12px;padding-top:4px;flex-shrink:0}
+.jpanel.now{background:var(--red);color:#0A0A0B;border-color:transparent}
+.jpanel.now ul{color:#1a0505}.jpanel.now li span{color:#0A0A0B}
+.jpanel.next{background:var(--blue);color:#fff;border-color:transparent}
+.jpanel.next ul{color:#E3E9FF}.jpanel.next li span{color:#fff}
+.no-gsap .journey .jtrack,.jtrack.scroll{overflow-x:auto;width:auto;scroll-snap-type:x mandatory;padding-bottom:18px}
+.no-gsap .jpanel,.jtrack.scroll .jpanel{scroll-snap-align:start}
+
+/* ---------- research rows ---------- */
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:130px 1fr 260px 40px;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);position:relative;transition:padding .5s cubic-bezier(.2,.8,.2,1)}
+.row:hover{padding-left:18px}
+.row .st{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.row .st.pub{color:var(--red)} .row .st.wip{color:#7F9BFF}
+.row h4{font-size:clamp(20px,2.1vw,30px);font-weight:600;letter-spacing:-.025em;line-height:1.15}
+.row p{color:var(--muted);font-size:15px;margin-top:4px}
+.row .ven{font-size:14px;color:var(--muted)}
+.row .go{font-size:26px;transition:transform .4s}
+.row:hover .go{transform:rotate(-45deg);color:var(--red)}
+@media(max-width:820px){.row{grid-template-columns:1fr;gap:6px}.row .go{display:none}}
+.preview{position:fixed;left:0;top:0;width:260px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;pointer-events:none;z-index:90;opacity:0;transform:translate(-50%,-50%) scale(.7);transition:opacity .3s,transform .3s;background:#fff}
+.preview.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.preview img{width:100%;height:100%;object-fit:cover;object-position:top}
+@media(hover:none){.preview{display:none}}
+
+/* ---------- certificates ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filters button{padding:9px 16px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:500;transition:.3s}
+.filters button.on,.filters button:hover{background:var(--ink);color:var(--black);border-color:var(--ink)}
+.filters button .n{font:500 11px var(--mono);opacity:.6;margin-left:4px}
+.certs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:1100px){.certs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:780px){.certs{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.certs{grid-template-columns:1fr}}
+.cert{border-radius:18px;overflow:hidden;background:var(--paper2);border:1px solid var(--line);cursor:pointer;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .3s;text-align:left;display:flex;flex-direction:column}
+.cert:hover{transform:translateY(-6px);border-color:#ffffff40}
+.cert .th{aspect-ratio:4/3;overflow:hidden;background:#fff}
+.cert .th img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.cert:hover .th img{transform:scale(1.06)}
+.cert .cb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cert .cat{font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.cert h4{font-size:17px;font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.cert .by{font-size:13.5px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px}
+.cert.hide{display:none}
+
+/* ---------- github ---------- */
+.gh{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.gh{grid-template-columns:1fr}}
+.repo{border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;min-height:170px;transition:border-color .3s,background .3s}
+.repo:hover{border-color:var(--blue);background:#1d4bff12}
+.repo h4{font:600 15px var(--mono);word-break:break-word}
+.repo p{font-size:14.5px;color:var(--muted);flex:1}
+.repo .m{font-size:13px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+
+/* ---------- beyond ---------- */
+.beyond{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.beyond{grid-template-columns:1fr}}
+.bx{border-top:2px solid var(--ink);padding-top:18px}
+.bx h4{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:10px 0 6px}
+.bx p{color:var(--muted);font-size:15.5px}
+
+/* ---------- contact ---------- */
+.contact{padding:clamp(100px,14vw,180px) var(--pad) 0}
+.contact .big{font-size:clamp(56px,13vw,220px);font-weight:800;letter-spacing:-.065em;line-height:.82}
+.contact .mail{font-size:clamp(22px,3.4vw,52px);font-weight:600;letter-spacing:-.03em;display:inline-block;margin-top:40px;border-bottom:3px solid #fff;padding-bottom:4px}
+.contact .mail:hover{color:var(--black);border-color:var(--black)}
+.contact .row2{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end;margin-top:60px;padding-bottom:40px}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="assets/main.js" defer></script>
 </head>
 <body>
-  <h1>Building Something New</h1>
-  <p>My personal portfolio is currently under construction. Check back soon to explore my projects and work.</p>
-  <a href="https://github.com/ritwik-mallavarapu">View my GitHub profile →</a>
+
+<div class="preloader" aria-hidden="true">
+  <div class="pl-top label"><span>Ritwik Mallavarapu</span><span>Portfolio ©<span data-year></span></span></div>
+  <div class="label" style="color:var(--muted)">Tuning to 433.92 MHz…</div>
+  <div class="pl-count">000</div>
+  <div class="pl-bar"></div>
+</div>
+<div class="cursor"><span></span></div>
+
+<header class="header">
+  <a href="#top" class="logo">RM<span class="serif" style="font-size:20px">©</span></a>
+  <nav>
+    <a href="#work">Work</a><a href="internship.html">Internship</a><a href="#journey">Journey</a><a href="#research">Research</a><a href="#certificates">Certificates</a>
+  </nav>
+  <a href="#contact" class="cta">Let's talk</a>
+  <button class="menu-btn">Menu</button>
+</header>
+<div class="mobile-menu">
+  <a href="#work">Work</a><a href="internship.html">Internship</a><a href="#journey">Journey</a><a href="#research">Research</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="meta">
+    <div class="label">Electrical Engineering<br><span class="muted">University of Sydney · from Feb 2027</span></div>
+    <div class="label">Research Intern<br><span class="muted">Entra Innovations · IIT Dharwad</span></div>
+    <div class="label"><span class="dot live"></span>&nbsp; Open to internships<br><span class="muted">Sydney · Bengaluru · Remote</span></div>
+  </div>
+  <h1 class="name" data-split="now" data-delay=".1">Ritwik<br><span class="r2">Mallavarapu</span></h1>
+  <div class="hero-bottom">
+    <p data-reveal data-delay=".5">I build <b>radio receivers</b>, <b>RISC-V computers on FPGAs</b> and <b>smart-tyre hardware</b>, and I write research papers about tyres.</p>
+    <canvas class="hero-signal" data-vis="hero" aria-hidden="true"></canvas>
+    <a href="#work" class="badge" data-cursor="scroll" aria-label="Scroll to work">
+      <svg viewBox="0 0 120 120"><defs><path id="c" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text font-family="JetBrains Mono" font-size="10.5" letter-spacing="3.2" fill="#F3F2EE"><textPath href="#c">SEE THE WORK • SEE THE WORK • SEE THE WORK •</textPath></text></svg>
+      <span class="core">↓</span>
+    </a>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
+
+<!-- ================= MANIFESTO ================= -->
+<section class="sec wrap">
+  <div class="label muted" style="margin-bottom:28px">( About )</div>
+  <p class="manifesto" data-scrub>Every car tyre has a tiny radio sensor that shouts its pressure into the air. This year I built the hardware that <span class="serif">listens</span> to it: from the antenna, to a <span class="blue">RISC-V computer</span> I put together on an FPGA, to the research that explains how tyres behave on real roads.</p>
+</section>
+
+<!-- ================= FEATURED INTERNSHIP ================= -->
+<section id="internship-feature">
+  <div class="feature dark" data-vis-host data-cursor="open">
+    <canvas data-vis="network" aria-hidden="true"></canvas>
+    <div class="inner">
+      <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+        <span class="pill" style="border-color:#ffffff55">★ Featured · 2026</span>
+        <span class="label">Entra Innovations — incubated at IIT Dharwad</span>
+      </div>
+      <h2 class="h-xl" data-split>Research<br>Internship <span class="serif">at Entra</span></h2>
+      <p class="lead" data-reveal>Working with Dr. Nagaveni S (EECE, IIT Dharwad) on tyre-pressure monitoring systems (TPMS): catching real sensor signals, building the receiver on an FPGA, and turning tyre data into research.</p>
+      <div class="fpoints">
+        <div data-reveal><h4>Built a receiver chip design</h4><p>A complete TPMS receiver system-on-chip with a RISC-V processor, running on a PYNQ-Z2 FPGA.</p></div>
+        <div data-reveal data-delay=".08"><h4>Decoded a real radio packet</h4><p>Captured 433.92 MHz bursts and read them bit by bit: preamble, sync word, data and checksum.</p></div>
+        <div data-reveal data-delay=".16"><h4>Wrote the research</h4><p>A tyre-vibration paper for Applied Physics Letters and a systematic review on road type and tyre wear.</p></div>
+      </div>
+      <div class="fstats">
+        <div><b data-count="433.92" data-dec="2">0</b><small>MHz — the tyre-sensor band I worked in</small></div>
+        <div><b data-count="2">0</b><small>RISC-V system-on-chip designs for an FPGA</small></div>
+        <div><b data-count="10">0</b><small>chapters of work, from first radio link to papers</small></div>
+        <div><b data-count="3">0</b><small>papers &amp; posters in progress with IIT Dharwad</small></div>
+      </div>
+      <div style="margin-top:40px;display:flex;gap:12px;flex-wrap:wrap">
+        <a href="internship.html" class="btn solid" data-magnetic>See everything I did <span class="arr">→</span></a>
+        <a href="https://github.com/Ritwik-Mallavarapu/Complete-TPMS-Receiver-SoC-on-PYNQ-Z2-FPGA" target="_blank" rel="noopener" class="btn line" data-magnetic>SoC on GitHub <span class="arr">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORK ================= -->
+<section class="sec wrap" id="work">
+  <div class="sec-top">
+    <h2 class="h-l" data-split>Selected<br><span class="serif accent">work</span></h2>
+    <p class="lead muted" data-reveal>Strongest first. Each one has a plain-words line, so you don't need to be an engineer to follow it.</p>
+  </div>
+  <div class="stack" id="stack"></div>
+</section>
+
+<!-- ================= JOURNEY (horizontal) ================= -->
+<section class="sec journey" id="journey" style="padding-bottom:clamp(60px,8vw,120px)">
+  <div class="wrap sec-top">
+    <h2 class="h-l" data-split>The<br><span class="serif accent">journey</span></h2>
+    <p class="lead muted" data-reveal>Most recent and most relevant on the right. Keep scrolling →</p>
+  </div>
+  <div class="jtrack" id="jtrack"></div>
+</section>
+
+<!-- ================= RESEARCH ================= -->
+<section class="sec wrap" id="research">
+  <div class="sec-top">
+    <h2 class="h-l" data-split>Research &amp;<br><span class="serif accent">papers</span></h2>
+    <p class="lead muted" data-reveal>Two published papers, three more in progress. ORCID <a class="mono" style="color:var(--ink);border-bottom:1px solid" href="https://orcid.org/0009-0009-5477-0688" target="_blank" rel="noopener">0009-0009-5477-0688</a></p>
+  </div>
+  <div class="rows" id="rows"></div>
+</section>
+<div class="preview" id="preview"><img alt=""></div>
+
+<!-- ================= CERTIFICATES ================= -->
+<section class="sec wrap" id="certificates">
+  <div class="sec-top">
+    <h2 class="h-l" data-split><span data-count="26">0</span> certificates,<br><span class="serif accent">all verifiable</span></h2>
+    <p class="lead muted" data-reveal>Click any one to see it full size. Most have a "Verify online" link straight to the issuer.</p>
+  </div>
+  <div class="filters" id="cfilters"></div>
+  <div class="certs" id="certs"></div>
+</section>
+
+<!-- ================= GITHUB ================= -->
+<section class="sec wrap" id="github" style="padding-top:0">
+  <div class="sec-top">
+    <h2 class="h-l" data-split>On<br><span class="serif accent">GitHub</span></h2>
+    <a class="btn line" href="https://github.com/Ritwik-Mallavarapu" target="_blank" rel="noopener" data-magnetic>@Ritwik-Mallavarapu <span class="arr">→</span></a>
+  </div>
+  <div class="gh" id="gh"></div>
+</section>
+
+<!-- ================= BEYOND ================= -->
+<section class="sec wrap" style="padding-top:0">
+  <div class="sec-top"><h2 class="h-l" data-split>Beyond<br><span class="serif accent">the lab</span></h2></div>
+  <div class="beyond">
+    <div class="bx" data-reveal><span class="label accent">Maths · 2025</span><h4>Infinity national finals, Mumbai</h4><p>Won the South Zone team round (Advanced) of Infinity, The Ultimate Math Championship by Aditya Birla World Academy and BITS Pilani, then competed in the national finals.</p></div>
+    <div class="bx" data-reveal data-delay=".08"><span class="label accent">Hackathon · 2024</span><h4>NASA Space Apps Challenge</h4><p>"Galactic Problem Solver" at the Belagavi edition, working on problems using real NASA datasets.</p></div>
+    <div class="bx" data-reveal data-delay=".16"><span class="label accent">Chess · 2024</span><h4>National School Games</h4><p>Qualified for the 68th National School Games (U-19 chess) and scored 4.5/6. Also ran a 400+ player school tournament.</p></div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="dark" id="contact">
+  <div class="contact">
+    <div class="label" style="margin-bottom:24px">( Contact )</div>
+    <div class="big" data-split>Let's build<br><span class="serif" style="font-weight:400">something.</span></div>
+    <a class="mail" href="mailto:ritwik.mallavarapu@gmail.com" data-cursor="mail">ritwik.mallavarapu@gmail.com</a>
+    <div class="row2">
+      <p class="lead" style="color:#E3E9FF">Looking for internships, part-time roles and paid research at USyd: hardware, RF, embedded or ML.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn line" href="https://github.com/Ritwik-Mallavarapu" target="_blank" rel="noopener" data-magnetic>GitHub <span class="arr">→</span></a>
+        <a class="btn line" href="https://orcid.org/0009-0009-5477-0688" target="_blank" rel="noopener" data-magnetic>ORCID <span class="arr">→</span></a>
+        <a class="btn solid" href="internship.html" data-magnetic>Internship <span class="arr">→</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer" style="color:#E3E9FF;border-color:#ffffff33"><span>© <span data-year></span> Ritwik Mallavarapu</span><span class="mono">Designed &amp; built by hand · hosted on GitHub Pages</span></div>
+</section>
+
+<div class="lightbox" role="dialog" aria-modal="true"><button class="x" aria-label="Close">×</button><figure><img alt=""><figcaption></figcaption></figure></div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+/* ============================ CONTENT ============================ */
+const GH_USER = "Ritwik-Mallavarapu";
+
+const MARQUEE = ["FPGA", "Verilog", "RISC-V", "433.92 MHz", "CC1101", "TinyML", "Embedded C", "Python", "Bifurcation analysis", "Tyre dynamics", "Signal decoding"];
+
+const PROJECTS = [
+  { title: "TPMS receiver SoC on an FPGA", vis: "fpga", blue: true,
+    plain: "I designed the inside of a chip that hears a car's tyre sensor and reads it, and ran it on an FPGA board.",
+    pts: ["Complete receiver system-on-chip: PicoRV32 RISC-V CPU, APB bus, 433 MHz receiver, 125 kHz LF transmitter, 12-bit ADC, power manager", "Frame format (modulation, rate, layout) is reprogrammable, so it isn't tied to one sensor", "Targets a PYNQ-Z2 (Zynq-7020) board, debugged over JTAG", "Wrote up the bugs I hit and how I debugged each one"],
+    tags: ["Verilog", "RISC-V", "Vivado", "SoC design"],
+    links: [["Internship page", "internship.html#soc"], ["GitHub repo", "https://github.com/Ritwik-Mallavarapu/Complete-TPMS-Receiver-SoC-on-PYNQ-Z2-FPGA"]] },
+  { title: "Decoding a real tyre sensor", vis: "ook",
+    plain: "I caught the invisible radio bursts from a car's tyre sensor, then built tools to see, record and copy them.",
+    pts: ["FPGA + CC1101 radio decoded its first packet bit by bit: preamble, sync word 2D D4, length, payload \"Hi\", valid CRC (~4.8 kBaud)", "Rode in a Mahindra XUV 3XO with a Nano 33 BLE receiver to capture the factory sensor's bursts", "Python web dashboard: live signal strength, pulse widths, decoded bits, CSV logging", "ESP32 emulator that replays the captured signal, so the car's receiver hub thinks it's the real sensor"],
+    tags: ["RF", "CC1101", "Python", "ESP32"], links: [["Read the full story", "internship.html#capture"]] },
+  { title: "Intelligent Tyre with TinyML", vis: "tyre",
+    plain: "A tiny AI model meant to run on a thumb-sized board and spot slow leaks, punctures and the road type from tyre data.",
+    pts: ["Logged pressure and temperature from all four tyres of a Tata Tiago, plus GPS speed and position", "Labelled each road stretch by type using offline map data", "Ran an on-road load test (330 kg of sand) to see weight show up in tyre pressure", "Targets: slow leak, puncture, over/under-inflation, sensor fault, road type on an Arduino Nano 33 BLE"],
+    tags: ["TinyML", "Python", "Data", "Arduino"], links: [["Details", "internship.html#tinyml"]] },
+  { title: "Tyre vibration & bifurcations", vis: "bifurcation", blue: true,
+    plain: "Maths that predicts when a tyre's vibration suddenly changes behaviour, checked in four different software tools.",
+    pts: ["Nonlinear tyre-vibration model analysed with continuation methods", "Same model run in AUTO, XPPAUT, COCO and MATCONT and compared head to head", "Paper in preparation for Applied Physics Letters with IIT Dharwad co-authors"],
+    tags: ["Dynamics", "MATCONT", "AUTO", "LaTeX"], links: [["Research", "#research"]] },
+  { title: "Powering a sensor from the tyre itself", vis: "piezo",
+    plain: "Can the squeeze of a rolling tyre make enough electricity to run its own sensor? I built the rig to measure it.",
+    pts: ["Piezo element inside the tyre with an Arduino Nano 33 BLE Sense Rev2", "Streams harvested power, pressure, temperature and motion over Bluetooth", "Python dashboard with live plots and Excel export"],
+    tags: ["Energy harvesting", "BLE", "Sensors"], links: [["Details", "internship.html#piezo"]] },
+  { title: "Which roads wear tyres fastest?", vis: "network",
+    plain: "A systematic review of everything published on road type and tyre wear, with a script that finds and checks the papers.",
+    pts: ["Systematic review: \"Influence of Road Type on Tyre Wear\", prepared for IEEE Transactions on Intelligent Vehicles", "Colab pipeline querying Crossref, OpenAlex and Semantic Scholar to discover, verify and rank sources"],
+    tags: ["Literature review", "Python", "Colab"], links: [["Research", "#research"]] },
+  { title: "Fake-news detection, published", vis: "rssi", blue: true,
+    plain: "I compared two machine-learning methods for spotting fake news, on accuracy and speed. It's a peer-reviewed paper.",
+    pts: ["Logistic Regression vs Naive Bayes: accuracy, precision, recall and execution time", "Full pipeline in Python and scikit-learn: cleaning, features, training, evaluation", "Published in IJRASET, Vol. 13 Issue II, Feb 2025"],
+    tags: ["Machine learning", "scikit-learn", "Published"], links: [["Read the paper", "https://doi.org/10.22214/ijraset.2025.67116"]] },
+  { title: "Spinning seeds (ICIAM 2027)", vis: "samara",
+    plain: "Why do maple-style seeds spin like helicopters as they fall? A flight model, presented as a poster.",
+    pts: ["Flight model of samara autorotation", "Poster for ICIAM 2027, the International Congress on Industrial and Applied Mathematics"],
+    tags: ["Modelling", "Aerodynamics"], links: [["Research", "#research"]] }
+];
+
+const JOURNEY = [
+  { yr: "2024", title: "Design, space & a first fellowship", pts: [["Apr", "Plaeto Trailblazer fellowship: 6 weeks of product design with a team of 8"], ["Oct", "NASA Space Apps Challenge, Belagavi"], ["Nov", "68th National School Games, U-19 chess"], ["24–25", "New York Academy of Sciences, Junior Academy member"]] },
+  { yr: "2025", title: "First papers & national finals", pts: [["Feb", "Published in IJRASET: fake-news detection with ML"], ["Feb", "Published in IJNRD: study habits, social media and grades (300+ students surveyed)"], ["Jan", "Infinity maths: South Zone team-round winner, national finals in Mumbai"], ["2025", "Laptop repair & refurbishment internship in a live store"], ["2025", "IBM AI Developer · Google Cybersecurity certificates"]] },
+  { yr: "2026", title: "Research Intern, Entra Innovations", now: true, pts: [["→", "TPMS receiver SoC with a RISC-V CPU on an FPGA"], ["→", "Captured & decoded real tyre-sensor radio signals"], ["→", "Tyre data, TinyML and energy harvesting"], ["→", "Two papers and a review with IIT Dharwad"], ["+", "CS50x, CS50 AI, FPGA & Verilog courses"]] },
+  { yr: "2027", title: "BE (Hons) Electrical Engineering, The University of Sydney", next: true, pts: [["Feb", "Starting at USyd"], ["Jul", "ICIAM 2027 poster"], ["Now", "Looking for internships, part-time roles and paid research"]] }
+];
+
+const RESEARCH = [
+  { st: "pub", stl: "Published · 2025", title: "Accuracy and Execution Time in Fake News Detection: Logistic Regression vs Naïve Bayes", sub: "R. Mallavarapu", ven: "IJRASET · Vol 13, Issue II", url: "https://doi.org/10.22214/ijraset.2025.67116", img: "certificates/paper-ijraset-cover.jpg" },
+  { st: "pub", stl: "Published · 2025", title: "How do gender, study habits, and social media usage influence academic performance?", sub: "A. Jajoo, J. R. Mammen, P. Narayan, R. Mallavarapu, R. Kachhadiya", ven: "IJNRD · Vol 10, Issue 2", url: "certificates/ijnrd-publication.jpg", img: "certificates/paper-ijnrd-page1.jpg", lb: true },
+  { st: "wip", stl: "In preparation", title: "Tyre vibration model: AUTO, XPPAUT, COCO and MATCONT compared", sub: "R. Mallavarapu, R. A. Belgudri, R. Manikandan, S. Nagaveni", ven: "Applied Physics Letters", img: "" },
+  { st: "wip", stl: "Review", title: "Influence of Road Type on Tyre Wear: A Systematic Review", sub: "With S. Nagaveni and co-authors, IIT Dharwad", ven: "IEEE Trans. Intelligent Vehicles", img: "" },
+  { st: "wip", stl: "Poster · 2027", title: "Samara seed autorotation flight modelling", sub: "R. Mallavarapu et al.", ven: "ICIAM 2027", img: "" }
+];
+
+const LI = id => "https://www.linkedin.com/learning/certificates/" + id;
+const CERTS = [
+  { t: "Learning FPGA Development", by: "LinkedIn Learning", d: "Aug 2026", c: "Hardware", f: "fpga-development", v: LI("f763e3f0da4b6ced7249b942f3ace3a04e37ed9dd1b85ec83ab5165ab6ebe41c") },
+  { t: "Learning Verilog for FPGA Development", by: "LinkedIn Learning", d: "Oct 2026", c: "Hardware", f: "verilog-fpga", v: LI("a1d4d29b6aa2d683df42cdca29e9c7bd18eb90dc5a228e56496b34a4b402f6f2") },
+  { t: "Electronics Foundations: Fundamentals", by: "LinkedIn Learning", d: "Oct 2026", c: "Hardware", f: "electronics-foundations", v: LI("984096537d2ed49da5030bb71c4199c91f80789ae29e86bd197c3aece79ce77c") },
+  { t: "Complete Guide to C Programming Foundations", by: "LinkedIn Learning", d: "Aug 2026", c: "Hardware", f: "c-programming", v: LI("baeb365d363662dc9ddb338e2eed56df0894562a6cf8b2afe9bdcf794579edfc") },
+  { t: "Paper published: Fake News Detection", by: "IJRASET", d: "Feb 2025", c: "Research", f: "ijraset-publication", v: "https://doi.org/10.22214/ijraset.2025.67116" },
+  { t: "Paper published: Study Habits & Academic Performance", by: "IJNRD", d: "Feb 2025", c: "Research", f: "ijnrd-publication" },
+  { t: "CS50x: Introduction to Computer Science", by: "Harvard University", d: "2026", c: "CS & AI", f: "cs50x", v: "https://cs50.harvard.edu/certificates/6a7745a4-8be3-4ebd-9e87-41e03fac0865" },
+  { t: "CS50's Introduction to AI with Python", by: "Harvard University", d: "2026", c: "CS & AI", f: "cs50-ai", v: "https://cs50.harvard.edu/certificates/11dea1af-8d90-4f8d-861b-d174021a95ee" },
+  { t: "Infinity: South Zone Team Round Winner", by: "Aditya Birla World Academy × BITS Pilani", d: "2024–25", c: "Awards", f: "infinity-south-zone-winner" },
+  { t: "Infinity National Finals: Certificate of Merit", by: "Aditya Birla World Academy × BITS Pilani", d: "2025", c: "Awards", f: "infinity-national-merit" },
+  { t: "IBM AI Developer (Professional Certificate)", by: "IBM · Coursera", d: "Mar 2025", c: "CS & AI", f: "ibm-ai-developer", v: "https://coursera.org/verify/professional-cert/KCRDXCDR7HEN" },
+  { t: "Machine Learning for Data Science Projects", by: "IBM SkillsBuild", d: "Oct 2026", c: "CS & AI", f: "ibm-ml-data-science", v: "https://www.credly.com/badges/0dbf96ca-8d72-4158-9d9e-7a928363dc7a" },
+  { t: "Generative AI Essentials: Using LLMs with Data", by: "IBM SkillsBuild", d: "Sep 2026", c: "CS & AI", f: "ibm-genai", v: "https://www.credly.com/go/nD2DzICI" },
+  { t: "AI Fundamentals", by: "IBM SkillsBuild", d: "Oct 2026", c: "CS & AI", f: "ibm-ai-fundamentals", v: "https://www.credly.com/go/ei113CLv" },
+  { t: "Responsible AI and Risk Management", by: "IBM SkillsBuild", d: "Oct 2026", c: "CS & AI", f: "ibm-responsible-ai", v: "https://www.credly.com/go/Bv3Dd7PF" },
+  { t: "SQL: A Practical Introduction", by: "IBM · Coursera", d: "Mar 2025", c: "CS & AI", f: "ibm-sql", v: "https://coursera.org/verify/AWFOG1RWLFAW" },
+  { t: "Web Development Fundamentals", by: "IBM SkillsBuild", d: "Aug 2026", c: "CS & AI", f: "ibm-web-dev", v: "https://www.credly.com/badges/08b58aed-ad65-42a7-b652-d4fa21326d20" },
+  { t: "Information Technology Fundamentals", by: "IBM SkillsBuild", d: "Sep 2026", c: "CS & AI", f: "ibm-it-fundamentals", v: "https://www.credly.com/badges/a628c4f0-770b-4bc9-92bc-8668b3a8cf33" },
+  { t: "Google Cybersecurity (Professional Certificate)", by: "Google · Coursera", d: "Jun 2025", c: "Security", f: "google-cybersecurity", v: "https://coursera.org/verify/professional-cert/3DI2UDQWPEUX" },
+  { t: "Cybersecurity Fundamentals", by: "IBM SkillsBuild", d: "Sep 2026", c: "Security", f: "ibm-cybersecurity", v: "https://www.credly.com/badges/9d6aa661-a5ac-4f28-88fd-d7eb57d78184" },
+  { t: "NASA Space Apps: Galactic Problem Solver", by: "NASA Space Apps Belagavi", d: "Oct 2024", c: "Awards", f: "nasa-space-apps" },
+  { t: "Junior Academy Member 2024–25", by: "New York Academy of Sciences", d: "2024–25", c: "Awards", f: "nyas-junior-academy" },
+  { t: "Plaeto Trailblazer Fellowship", by: "Plaeto", d: "Apr–May 2024", c: "Experience", f: "plaeto-trailblazer" },
+  { t: "Infinity: Certificate of Participation", by: "Aditya Birla World Academy × BITS Pilani", d: "2024–25", c: "Awards", f: "infinity-participation" },
+  { t: "Google Play Store Listing Certificate", by: "Google Play Academy", d: "Oct 2026", c: "CS & AI", f: "google-play-academy" },
+  { t: "Build-It Blitz: 1st Place", by: "Resurgence (AIC-DSU)", d: "Aug 2023", c: "Awards", f: "build-it-blitz" }
+];
+
+/* ============================ RENDER ============================ */
+const { $, $$, esc } = Site;
+$("#mq").innerHTML = [...MARQUEE, ...MARQUEE].map(m => `<span>${esc(m)}</span>`).join("");
+
+$("#stack").innerHTML = PROJECTS.map((p, i) => `
+  <article class="card ${p.blue ? "blue-c" : ""}" data-vis-host>
+    <div class="vwrap"><span class="num">${String(i + 1).padStart(2, "0")} / ${String(PROJECTS.length).padStart(2, "0")}</span><canvas data-vis="${p.vis}" aria-hidden="true"></canvas></div>
+    <div class="body">
+      <h3>${esc(p.title)}</h3>
+      <p class="plain">${esc(p.plain)}</p>
+      <ul>${p.pts.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      <div class="tags">${p.tags.map(t => `<span class="pill">${esc(t)}</span>`).join("")}</div>
+      <div class="links">${p.links.map(([l, u], k) => `<a class="btn ${k ? "line" : "solid"}" href="${esc(u)}" ${/^https?:/.test(u) ? 'target="_blank" rel="noopener"' : ""}>${esc(l)} <span class="arr">→</span></a>`).join("")}</div>
+    </div>
+  </article>`).join("");
+
+$("#jtrack").innerHTML = JOURNEY.map(j => `
+  <div class="jpanel ${j.now ? "now" : ""} ${j.next ? "next" : ""}">
+    <div class="yr">${j.yr}</div>
+    <h4>${esc(j.title)}</h4>
+    <ul>${j.pts.map(([a, b]) => `<li><span>${esc(a)}</span>${esc(b)}</li>`).join("")}</ul>
+  </div>`).join("");
+
+$("#rows").innerHTML = RESEARCH.map((r, i) => {
+  const tag = r.url ? "a" : "div";
+  const attrs = r.url ? (r.lb ? `href="${esc(r.url)}" data-lb="${i}"` : `href="${esc(r.url)}" target="_blank" rel="noopener"`) : "";
+  return `<${tag} class="row" ${attrs} data-img="${esc(r.img)}" ${r.url ? 'data-cursor="read"' : ""}>
+    <span class="st ${r.st}">${esc(r.stl)}</span>
+    <div><h4>${esc(r.title)}</h4><p>${esc(r.sub)}</p></div>
+    <span class="ven">${esc(r.ven)}</span><span class="go">${r.url ? "→" : ""}</span></${tag}>`;
+}).join("");
+$$("#rows [data-lb]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); const r = RESEARCH[+a.dataset.lb]; Site.openLightbox({ src: r.url, title: r.title, sub: r.ven }); }));
+// hover preview that follows the cursor
+(() => {
+  const pv = $("#preview"), img = $("img", pv); let x = 0, y = 0, px = 0, py = 0;
+  addEventListener("pointermove", e => { x = e.clientX; y = e.clientY; }, { passive: true });
+  (function loop() { px += (x - px) * .15; py += (y - py) * .15; pv.style.left = px + 150 + "px"; pv.style.top = py + "px"; requestAnimationFrame(loop); })();
+  $$("#rows .row").forEach(r => { r.addEventListener("pointerenter", () => { if (!r.dataset.img) return; img.src = r.dataset.img; pv.classList.add("on"); }); r.addEventListener("pointerleave", () => pv.classList.remove("on")); });
+})();
+
+// certificates
+(() => {
+  const cats = ["All", ...new Set(CERTS.map(c => c.c))];
+  $("#cfilters").innerHTML = cats.map((c, i) => `<button class="${i ? "" : "on"}" data-c="${esc(c)}">${esc(c)}<span class="n">${c === "All" ? CERTS.length : CERTS.filter(x => x.c === c).length}</span></button>`).join("");
+  $("#certs").innerHTML = CERTS.map((c, i) => `
+    <button class="cert" data-i="${i}" data-c="${esc(c.c)}" data-cursor="view">
+      <div class="th"><img src="certificates/${c.f}.jpg" alt="${esc(c.t)} certificate" loading="lazy"></div>
+      <div class="cb"><span class="cat">${esc(c.c)}</span><h4>${esc(c.t)}</h4><div class="by"><span>${esc(c.by)}</span><span class="mono">${esc(c.d)}</span></div></div>
+    </button>`).join("");
+  $$("#cfilters button").forEach(b => b.onclick = () => {
+    $$("#cfilters button").forEach(x => x.classList.toggle("on", x === b));
+    $$("#certs .cert").forEach(el => el.classList.toggle("hide", b.dataset.c !== "All" && el.dataset.c !== b.dataset.c));
+    if (Site.hasGSAP) { ScrollTrigger.refresh(); gsap.fromTo("#certs .cert:not(.hide)", { y: 30, opacity: 0 }, { y: 0, opacity: 1, stagger: .03, duration: .6, ease: "expo.out" }); }
+  });
+  $$("#certs .cert").forEach(el => el.onclick = () => { const c = CERTS[+el.dataset.i]; Site.openLightbox({ src: `certificates/${c.f}.jpg`, title: c.t, sub: `${c.by} · ${c.d}`, verify: c.v }); });
+})();
+
+// GitHub (live, public repos only)
+(async () => {
+  const box = $("#gh");
+  const featured = [{ name: "Complete-TPMS-Receiver-SoC-on-PYNQ-Z2-FPGA", description: "RISC-V (PicoRV32) TPMS receiver system-on-chip on a PYNQ-Z2 FPGA, with the bugs and how they were debugged.", language: "Verilog", html_url: `https://github.com/${GH_USER}/Complete-TPMS-Receiver-SoC-on-PYNQ-Z2-FPGA`, stargazers_count: null }];
+  let repos = [];
+  try {
+    const key = "rm_gh2", c = JSON.parse(localStorage.getItem(key) || "null");
+    if (c && Date.now() - c.at < 30 * 60e3) repos = c.r;
+    else { const r = await fetch(`https://api.github.com/users/${GH_USER}/repos?per_page=100&sort=pushed`); if (!r.ok) throw 0; repos = (await r.json()).filter(x => !x.fork).map(x => ({ name: x.name, description: x.description, language: x.language, html_url: x.html_url, stargazers_count: x.stargazers_count, pushed_at: x.pushed_at })); try { localStorage.setItem(key, JSON.stringify({ at: Date.now(), r: repos })); } catch {} }
+  } catch { }
+  const seen = new Set(repos.map(r => r.name));
+  const list = [...featured.filter(f => !seen.has(f.name)), ...repos].slice(0, 6);
+  box.innerHTML = list.map(r => `<a class="repo" href="${esc(r.html_url)}" target="_blank" rel="noopener" data-cursor="open">
+    <h4>${esc(r.name)}</h4><p>${esc(r.description || "Source code and notes.")}</p>
+    <div class="m">${r.language ? `<span>● ${esc(r.language)}</span>` : ""}${r.stargazers_count != null ? `<span>★ ${r.stargazers_count}</span>` : ""}${r.pushed_at ? `<span>updated ${new Date(r.pushed_at).toLocaleDateString(undefined, { month: "short", year: "numeric" })}</span>` : ""}</div></a>`).join("");
+})();
+
+/* ============================ MOTION (after preloader) ============================ */
+window.onSiteReady = () => {
+  if (!Site.hasGSAP || Site.reduced) { $("#jtrack").classList.add("scroll"); return; }
+  // stacked cards shrink as the next one slides over
+  const cards = $$("#stack .card");
+  if (innerWidth > 900) cards.forEach((c, i) => {
+    if (i === cards.length - 1) return;
+    gsap.to(c, { scale: .92, opacity: .35, ease: "none", scrollTrigger: { trigger: cards[i + 1], start: "top bottom", end: "top 15%", scrub: true } });
+  });
+  // horizontal journey
+  const track = $("#jtrack"), sec = $("#journey");
+  const dist = () => Math.max(0, track.scrollWidth - innerWidth);
+  if (dist() > 40 && innerWidth > 760) {
+    gsap.to(track, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: sec, start: "top top", end: () => "+=" + dist(), pin: true, scrub: 1, invalidateOnRefresh: true } });
+  } else track.classList.add("scroll");
+  // hero name drifts on scroll
+  gsap.to(".name", { yPercent: -18, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+};
+});
+</script>
 </body>
 </html>
