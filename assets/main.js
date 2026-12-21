@@ -70,7 +70,7 @@
       splitLines(el);
       gsap.from($$(".ln > span", el), { yPercent: 110, rotate: 2, duration: 1.1, ease: "expo.out", stagger: .08, scrollTrigger: el.dataset.split === "now" ? null : { trigger: el, start: "top 88%" }, delay: el.dataset.split === "now" ? (+el.dataset.delay || 0) : 0 });
     });
-    $$("[data-reveal]", root).forEach(el => gsap.from(el, { y: 60, opacity: 0, duration: 1.1, ease: "expo.out", delay: +(el.dataset.delay || 0), scrollTrigger: { trigger: el, start: "top 90%" } }));
+    $$("[data-reveal]", root).forEach(el => { const onScreen = el.getBoundingClientRect().top < innerHeight; gsap.from(el, { y: 60, opacity: 0, duration: 1.1, ease: "expo.out", delay: +(el.dataset.delay || 0), scrollTrigger: onScreen ? null : { trigger: el, start: "top 95%" } }); });
     $$("[data-scrub]", root).forEach(el => {
       splitWords(el);
       gsap.fromTo($$(".w", el), { opacity: .14 }, { opacity: 1, stagger: .1, ease: "none", scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 45%", scrub: true } });
@@ -208,6 +208,37 @@
   if (!reduced) (function loop() { anims.forEach(a => { if (a.on && a.w) { a.t += a.speed; VIS[a.kind](a.ctx, a.w, a.h, a.t); } }); requestAnimationFrame(loop); })();
   function autoVisuals(root = document) { $$("canvas[data-vis]", root).forEach(cv => { const a = visual(cv, cv.dataset.vis); const host = cv.closest("[data-vis-host]"); if (host) { host.addEventListener("pointerenter", () => a.speed = 2.4); host.addEventListener("pointerleave", () => a.speed = 1); } }); }
 
+
+  /* ---------- contact & profile links (edit here, shows everywhere) ---------- */
+  const LINKS = {
+    email: "ritwik.mallavarapu@gmail.com",
+    phone: "+91 91484 25123",
+    phoneRaw: "+919148425123",
+    linkedin: "",                                   // paste your LinkedIn profile URL here
+    orcid: "0009-0009-5477-0688",
+    github: "Ritwik-Mallavarapu"
+  };
+  function linkList() {
+    const L = [
+      { k: "email", ic: "@", label: "Email", val: LINKS.email, href: "mailto:" + LINKS.email },
+      { k: "whatsapp", ic: "wa", label: "WhatsApp", val: LINKS.phone, href: "https://wa.me/" + LINKS.phoneRaw.replace(/\D/g, ""), ext: true },
+      { k: "phone", ic: "☏", label: "Phone", val: LINKS.phone, href: "tel:" + LINKS.phoneRaw },
+      { k: "linkedin", ic: "in", label: "LinkedIn", val: LINKS.linkedin.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""), href: LINKS.linkedin, ext: true },
+      { k: "orcid", ic: "iD", label: "ORCID", val: LINKS.orcid, href: "https://orcid.org/" + LINKS.orcid, ext: true },
+      { k: "github", ic: "gh", label: "GitHub", val: "@" + LINKS.github, href: "https://github.com/" + LINKS.github, ext: true }
+    ];
+    return L.filter(l => l.href && l.val);
+  }
+  function renderLinks() {
+    const t = l => l.ext ? ' target="_blank" rel="noopener"' : "";
+    $$("[data-links]").forEach(el => {
+      const mode = el.dataset.links, L = linkList().filter(l => !(el.dataset.only || "").length || el.dataset.only.split(",").includes(l.k));
+      if (mode === "chips") el.innerHTML = L.filter(l => l.k !== "phone").map(l => `<a class="lchip" href="${esc(l.href)}"${t(l)} data-cursor="${esc(l.label.toLowerCase())}"><i>${esc(l.ic)}</i>${esc(l.label)}</a>`).join("");
+      else if (mode === "cards") el.innerHTML = L.map(l => `<a class="lcard" href="${esc(l.href)}"${t(l)} data-cursor="open"><span class="lic">${esc(l.ic)}</span><span class="ltx"><small>${esc(l.label)}</small><b>${esc(l.val)}</b></span><span class="arr">↗</span></a>`).join("");
+      else el.innerHTML = L.map(l => `<a href="${esc(l.href)}"${t(l)}>${esc(l.label)}</a>`).join("<span>·</span>");
+    });
+  }
+
   /* ---------- nav highlight ---------- */
   function navSpy() {
     const links = $$('.header nav a[href^="#"]'); if (!links.length) return;
@@ -215,10 +246,10 @@
     addEventListener("scroll", () => { let cur = null; secs.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .45) cur = s; }); links.forEach(a => a.classList.toggle("on", cur && a.getAttribute("href") === "#" + cur.id)); }, { passive: true });
   }
 
-  window.Site = { $, $$, esc, hasGSAP, reduced, touch, lenis: () => lenis, scrollTo, animateIn, watchCounters, openLightbox, preloader, visual, autoVisuals, navSpy, splitLines };
+  window.Site = { LINKS, renderLinks, $, $$, esc, hasGSAP, reduced, touch, lenis: () => lenis, scrollTo, animateIn, watchCounters, openLightbox, preloader, visual, autoVisuals, navSpy, splitLines };
 
   document.addEventListener("DOMContentLoaded", () => {
-    autoVisuals(); navSpy();
+    renderLinks(); autoVisuals(); navSpy();
     const y = $$("[data-year]"); y.forEach(e => e.textContent = new Date().getFullYear());
     preloader(() => { animateIn(); watchCounters(); if (window.onSiteReady) window.onSiteReady(); if (hasGSAP) ScrollTrigger.refresh(); });
   });

@@ -16,10 +16,10 @@
 <link rel="stylesheet" href="assets/style.css">
 <style>
 /* ---------- hero ---------- */
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:110px var(--pad) 28px;position:relative;overflow:hidden}
-.hero .meta{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:auto;padding:20px 0 40px}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:90px var(--pad) 24px;position:relative;overflow:hidden}
+.hero .meta{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:auto;padding:16px 0 24px}
 .hero .meta .label{line-height:1.7}
-.name{font-weight:800;font-size:calc((100vw - 2 * var(--pad)) / 4.85);line-height:.8;letter-spacing:-.065em;margin-left:-.04em;white-space:nowrap}
+.name{font-weight:800;font-size:min(calc((100vw - 2 * var(--pad)) / 4.85), 23vh);line-height:.8;letter-spacing:-.065em;margin-left:-.04em;white-space:nowrap}
 .name .r2{display:flex;align-items:flex-end;gap:2vw}
 .name .r2 .serif{font-weight:400;font-size:.55em;letter-spacing:-.03em;color:var(--red);transform:translateY(-.12em)}
 .hero-bottom{display:grid;grid-template-columns:1.1fr 1fr auto;gap:28px;align-items:end;margin-top:34px}
@@ -189,7 +189,10 @@
   </div>
   <h1 class="name" data-split="now" data-delay=".1">Ritwik<br><span class="r2">Mallavarapu</span></h1>
   <div class="hero-bottom">
-    <p data-reveal data-delay=".5">I build <b>radio receivers</b>, <b>RISC-V computers on FPGAs</b> and <b>smart-tyre hardware</b>, and I write research papers about tyres.</p>
+    <div>
+      <p data-reveal data-delay=".5">I build <b>radio receivers</b>, <b>RISC-V computers on FPGAs</b> and <b>smart-tyre hardware</b>, and I write research papers about tyres.</p>
+      <div class="flinks" data-links="chips" data-reveal data-delay=".65" style="margin-top:20px;gap:8px"></div>
+    </div>
     <canvas class="hero-signal" data-vis="hero" aria-hidden="true"></canvas>
     <a href="#work" class="badge" data-cursor="scroll" aria-label="Scroll to work">
       <svg viewBox="0 0 120 120"><defs><path id="c" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text font-family="JetBrains Mono" font-size="10.5" letter-spacing="3.2" fill="#F3F2EE"><textPath href="#c">SEE THE WORK • SEE THE WORK • SEE THE WORK •</textPath></text></svg>
@@ -299,16 +302,14 @@
     <div class="label" style="margin-bottom:24px">( Contact )</div>
     <div class="big" data-split>Let's build<br><span class="serif" style="font-weight:400">something.</span></div>
     <a class="mail" href="mailto:ritwik.mallavarapu@gmail.com" data-cursor="mail">ritwik.mallavarapu@gmail.com</a>
-    <div class="row2">
-      <p class="lead" style="color:#E3E9FF">Looking for internships, part-time roles and paid research at USyd: hardware, RF, embedded or ML.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn line" href="https://github.com/Ritwik-Mallavarapu" target="_blank" rel="noopener" data-magnetic>GitHub <span class="arr">→</span></a>
-        <a class="btn line" href="https://orcid.org/0009-0009-5477-0688" target="_blank" rel="noopener" data-magnetic>ORCID <span class="arr">→</span></a>
-        <a class="btn solid" href="internship.html" data-magnetic>Internship <span class="arr">→</span></a>
-      </div>
+    <p class="lead" style="color:#E3E9FF;margin-top:28px">Looking for internships, part-time roles and paid research at USyd: hardware, RF, embedded or ML. Message me on WhatsApp or email, whichever is easier.</p>
+    <div class="lcards" data-links="cards" style="margin-top:36px"></div>
+    <div class="row2" style="margin-top:36px">
+      <span class="label" style="color:#E3E9FF">Based in Bengaluru · moving to Sydney, Feb 2027</span>
+      <a class="btn solid" href="internship.html" data-magnetic>See the internship <span class="arr">→</span></a>
     </div>
   </div>
-  <div class="footer" style="color:#E3E9FF;border-color:#ffffff33"><span>© <span data-year></span> Ritwik Mallavarapu</span><span class="mono">Designed &amp; built by hand · hosted on GitHub Pages</span></div>
+  <div class="footer" style="color:#E3E9FF;border-color:#ffffff33"><span>© <span data-year></span> Ritwik Mallavarapu</span><div class="flinks" data-links="footer"></div></div>
 </section>
 
 <div class="lightbox" role="dialog" aria-modal="true"><button class="x" aria-label="Close">×</button><figure><img alt=""><figcaption></figcaption></figure></div>

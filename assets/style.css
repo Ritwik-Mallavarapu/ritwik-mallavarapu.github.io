@@ -115,6 +115,22 @@ img{display:block;max-width:100%}
 .lightbox figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
 .lightbox .x{position:absolute;top:18px;right:22px;font-size:34px;line-height:1;color:var(--ink)}
 
+.lchip{display:inline-flex;align-items:center;gap:8px;padding:7px 13px 7px 7px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:500;transition:background .3s,color .3s,border-color .3s}
+.lchip i{font:600 11px var(--mono);font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#0A0A0B}
+.lchip:hover{background:var(--ink);color:var(--black);border-color:var(--ink)}
+.lcards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:900px){.lcards{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.lcards{grid-template-columns:1fr}}
+.lcard{display:flex;align-items:center;gap:14px;padding:18px;border-radius:18px;border:1px solid #ffffff40;background:#ffffff12;transition:background .35s,color .35s,transform .35s}
+.lcard:hover{background:#fff;color:var(--blue);transform:translateY(-3px)}
+.lcard .lic{width:44px;height:44px;flex-shrink:0;border-radius:12px;background:#0A0A0B;color:#fff;display:grid;place-items:center;font:600 14px var(--mono)}
+.lcard .ltx{display:flex;flex-direction:column;min-width:0;flex:1}
+.lcard small{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.lcard b{font-size:clamp(15px,1.3vw,18px);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lcard .arr{font-size:20px}
+.flinks{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.flinks a{border-bottom:1px solid transparent}.flinks a:hover{border-color:currentColor}
+.flinks span{opacity:.5}
 /* ---------- footer ---------- */
 .footer{padding:28px var(--pad);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;border-top:1px solid var(--line);color:var(--muted)}
 
