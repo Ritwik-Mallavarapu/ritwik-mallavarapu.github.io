@@ -214,7 +214,7 @@
     email: "ritwik.mallavarapu@gmail.com",
     phone: "+91 91484 25123",
     phoneRaw: "+919148425123",
-    linkedin: "",                                   // paste your LinkedIn profile URL here
+    linkedin: "https://www.linkedin.com/in/ritwikmallavarapu",
     orcid: "0009-0009-5477-0688",
     github: "Ritwik-Mallavarapu"
   };
