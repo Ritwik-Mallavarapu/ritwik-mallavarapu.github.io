@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ritwik Mallavarapu — Electrical Engineer in the making</title>
-<meta name="description" content="Ritwik Mallavarapu builds radio receivers, RISC-V systems on FPGAs and smart-tyre hardware. Research intern at Entra Innovations (IIT Dharwad), incoming Electrical Engineering student at The University of Sydney.">
+<title>Ritwik Mallavarapu — Electronics &amp; Embedded Systems</title>
+<meta name="description" content="Ritwik Mallavarapu is an electronics and embedded systems engineer: Arduino, ESP32, nRF52 and FPGAs, 433 MHz RF, RISC-V hardware and edge AI on microcontrollers. Research intern at Entra Innovations (IIT Dharwad), incoming Electrical Engineering student at The University of Sydney.">
 <meta name="theme-color" content="#0A0A0B">
 <meta property="og:title" content="Ritwik Mallavarapu — Portfolio">
-<meta property="og:description" content="Radio receivers, RISC-V on FPGAs, smart tyres and research.">
+<meta property="og:description" content="Electronics & embedded systems: Arduino, ESP32, nRF52, FPGAs, RF and edge AI.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="certificates/fpga-development.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0B'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%23FF2B2B'%3ERM%3C/text%3E%3C/svg%3E">
@@ -37,6 +37,20 @@
 .manifesto{font-size:clamp(30px,4.6vw,72px);line-height:1.08;letter-spacing:-.035em;font-weight:600;max-width:1300px}
 .manifesto .serif{color:var(--red)}
 .manifesto .blue{color:var(--blue)}
+/* hardware toolbox */
+.hw{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:980px){.hw{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.hw{grid-template-columns:1fr}}
+.hwc{border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--paper2);display:flex;flex-direction:column;gap:12px;transition:border-color .35s,transform .35s}
+.hwc:hover{border-color:var(--red);transform:translateY(-4px)}
+.hwc .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.hwc .chip{width:54px;height:54px;border-radius:12px;background:#0A0A0B;border:1px solid var(--line);display:grid;place-items:center;font:600 12px var(--mono);color:var(--red);position:relative}
+.hwc .chip::before,.hwc .chip::after{content:"";position:absolute;left:-7px;right:-7px;top:12px;bottom:12px;border-left:3px dotted #ffffff40;border-right:3px dotted #ffffff40}
+.hwc h3{font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.hwc .models{font:500 12px var(--mono);color:var(--muted);letter-spacing:.04em}
+.hwc p{font-size:15.5px;color:#cfcec9;line-height:1.45}
+.hwc.star{background:var(--blue);border-color:transparent;color:#fff}
+.hwc.star p{color:#E3E9FF}.hwc.star .models{color:#D5DEFF}.hwc.star .chip{color:#fff}
 
 /* ---------- featured internship ---------- */
 .feature{border-radius:var(--r);margin:0 var(--pad);padding:clamp(28px,5vw,72px);position:relative;overflow:hidden}
@@ -171,7 +185,7 @@
 <header class="header">
   <a href="#top" class="logo">RM<span class="serif" style="font-size:20px">©</span></a>
   <nav>
-    <a href="#work">Work</a><a href="internship.html">Internship</a><a href="#journey">Journey</a><a href="#research">Research</a><a href="#certificates">Certificates</a>
+    <a href="#hardware">Hardware</a><a href="#work">Work</a><a href="internship.html">Internship</a><a href="#journey">Journey</a><a href="#research">Research</a><a href="#certificates">Certificates</a>
   </nav>
   <a href="#contact" class="cta">Let's talk</a>
   <button class="menu-btn">Menu</button>
@@ -183,14 +197,14 @@
 <!-- ================= HERO ================= -->
 <section class="hero" id="top">
   <div class="meta">
-    <div class="label">Electrical Engineering<br><span class="muted">University of Sydney · from Feb 2027</span></div>
+    <div class="label">Electronics &amp; embedded systems<br><span class="muted">EE · University of Sydney · from Feb 2027</span></div>
     <div class="label">Research Intern<br><span class="muted">Entra Innovations · IIT Dharwad</span></div>
     <div class="label"><span class="dot live"></span>&nbsp; Open to internships<br><span class="muted">Sydney · Bengaluru · Remote</span></div>
   </div>
   <h1 class="name" data-split="now" data-delay=".1">Ritwik<br><span class="r2">Mallavarapu</span></h1>
   <div class="hero-bottom">
     <div>
-      <p data-reveal data-delay=".5">I build <b>radio receivers</b>, <b>RISC-V computers on FPGAs</b> and <b>smart-tyre hardware</b>, and I write research papers about tyres.</p>
+      <p data-reveal data-delay=".5">I'm an <b>electronics engineer</b>. I build hardware on <b>Arduino, ESP32, nRF52 and FPGAs</b>: radio links, sensor systems, RISC-V chips and <b>edge AI that runs on a microcontroller</b>.</p>
       <div class="flinks" data-links="chips" data-reveal data-delay=".65" style="margin-top:20px;gap:8px"></div>
     </div>
     <canvas class="hero-signal" data-vis="hero" aria-hidden="true"></canvas>
@@ -206,7 +220,17 @@
 <!-- ================= MANIFESTO ================= -->
 <section class="sec wrap">
   <div class="label muted" style="margin-bottom:28px">( About )</div>
-  <p class="manifesto" data-scrub>Every car tyre has a tiny radio sensor that shouts its pressure into the air. This year I built the hardware that <span class="serif">listens</span> to it: from the antenna, to a <span class="blue">RISC-V computer</span> I put together on an FPGA, to the research that explains how tyres behave on real roads.</p>
+  <p class="manifesto" data-scrub>Electronics is what I do. I take circuits from a breadboard to something that works in the real world: wiring up microcontrollers, getting radios to <span class="serif">talk</span>, putting a <span class="blue">RISC-V CPU</span> on an FPGA, and squeezing AI models onto a board the size of a thumb. My latest test bench happened to be the sensors inside car tyres.</p>
+</section>
+
+
+<!-- ================= HARDWARE TOOLBOX ================= -->
+<section class="sec wrap" id="hardware" style="padding-top:0">
+  <div class="sec-top">
+    <h2 class="h-l" data-split>Hardware I<br><span class="serif accent">work with</span></h2>
+    <p class="lead muted" data-reveal>Boards and chips I've actually wired up, programmed and debugged, not just read about.</p>
+  </div>
+  <div class="hw" id="hw"></div>
 </section>
 
 <!-- ================= FEATURED INTERNSHIP ================= -->
@@ -219,16 +243,16 @@
         <span class="label">Entra Innovations — incubated at IIT Dharwad</span>
       </div>
       <h2 class="h-xl" data-split>Research<br>Internship <span class="serif">at Entra</span></h2>
-      <p class="lead" data-reveal>Working with Dr. Nagaveni S (EECE, IIT Dharwad) on tyre-pressure monitoring systems (TPMS): catching real sensor signals, building the receiver on an FPGA, and turning tyre data into research.</p>
+      <p class="lead" data-reveal>Electronics and embedded systems work with Dr. Nagaveni S (EECE, IIT Dharwad): RF receivers, FPGA hardware design, microcontroller firmware and edge AI, tested on real vehicle sensors (tyre-pressure monitoring).</p>
       <div class="fpoints">
         <div data-reveal><h4>Built a receiver chip design</h4><p>A complete TPMS receiver system-on-chip with a RISC-V processor, running on a PYNQ-Z2 FPGA.</p></div>
         <div data-reveal data-delay=".08"><h4>Decoded a real radio packet</h4><p>Captured 433.92 MHz bursts and read them bit by bit: preamble, sync word, data and checksum.</p></div>
-        <div data-reveal data-delay=".16"><h4>Wrote the research</h4><p>A tyre-vibration paper for Applied Physics Letters and a systematic review on road type and tyre wear.</p></div>
+        <div data-reveal data-delay=".16"><h4>Ran AI on a microcontroller</h4><p>An edge AI model on an Arduino Nano 33 BLE that classifies sensor data on the board itself, with no computer or cloud.</p></div>
       </div>
       <div class="fstats">
-        <div><b data-count="433.92" data-dec="2">0</b><small>MHz — the tyre-sensor band I worked in</small></div>
+        <div><b data-count="433.92" data-dec="2">0</b><small>MHz radio band I built receivers for</small></div>
         <div><b data-count="2">0</b><small>RISC-V system-on-chip designs for an FPGA</small></div>
-        <div><b data-count="10">0</b><small>chapters of work, from first radio link to papers</small></div>
+        <div><b data-count="4">0</b><small>hardware platforms: Arduino, ESP32, nRF52, FPGA</small></div>
         <div><b data-count="3">0</b><small>papers &amp; posters in progress with IIT Dharwad</small></div>
       </div>
       <div style="margin-top:40px;display:flex;gap:12px;flex-wrap:wrap">
@@ -243,7 +267,7 @@
 <section class="sec wrap" id="work">
   <div class="sec-top">
     <h2 class="h-l" data-split>Selected<br><span class="serif accent">work</span></h2>
-    <p class="lead muted" data-reveal>Strongest first. Each one has a plain-words line, so you don't need to be an engineer to follow it.</p>
+    <p class="lead muted" data-reveal>Hardware first. Each one has a plain-words line, so you don't need to be an engineer to follow it.</p>
   </div>
   <div class="stack" id="stack"></div>
 </section>
@@ -302,7 +326,7 @@
     <div class="label" style="margin-bottom:24px">( Contact )</div>
     <div class="big" data-split>Let's build<br><span class="serif" style="font-weight:400">something.</span></div>
     <a class="mail" href="mailto:ritwik.mallavarapu@gmail.com" data-cursor="mail">ritwik.mallavarapu@gmail.com</a>
-    <p class="lead" style="color:#E3E9FF;margin-top:28px">Looking for internships, part-time roles and paid research at USyd: hardware, RF, embedded or ML. Message me on WhatsApp or email, whichever is easier.</p>
+    <p class="lead" style="color:#E3E9FF;margin-top:28px">Looking for internships, part-time roles and paid research at USyd in electronics, embedded systems, RF or edge AI. Message me on WhatsApp or email, whichever is easier.</p>
     <div class="lcards" data-links="cards" style="margin-top:36px"></div>
     <div class="row2" style="margin-top:36px">
       <span class="label" style="color:#E3E9FF">Based in Bengaluru · moving to Sydney, Feb 2027</span>
@@ -319,38 +343,47 @@ document.addEventListener("DOMContentLoaded", () => {
 /* ============================ CONTENT ============================ */
 const GH_USER = "Ritwik-Mallavarapu";
 
-const MARQUEE = ["FPGA", "Verilog", "RISC-V", "433.92 MHz", "CC1101", "TinyML", "Embedded C", "Python", "Bifurcation analysis", "Tyre dynamics", "Signal decoding"];
+const MARQUEE = ["Arduino", "ESP32", "nRF52", "FPGA", "Verilog", "RISC-V", "Embedded C", "Edge AI", "Bluetooth LE", "433 MHz RF", "Sensors", "Python"];
+
+const HARDWARE = [
+  { n: "Arduino", ic: "ARD", m: "Uno · Nano 33 BLE · Nano 33 BLE Sense Rev2", star: true, p: "My main platform. Edge AI models running on the board, Bluetooth sensor nodes streaming live data, and 433 MHz radio receivers with raw signal capture." },
+  { n: "ESP32", ic: "ESP", m: "ESP32 DevKit V1", p: "Radio transmitter firmware written at register level (no library), including a device that records a real wireless sensor and replays it." },
+  { n: "Nordic nRF52", ic: "nRF", m: "nRF52 series · Bluetooth LE", p: "Bluetooth Low Energy work on Nordic chips: the nRF52840 inside the Nano 33 BLE, plus standalone nRF52 boards." },
+  { n: "FPGA", ic: "FPGA", m: "Xilinx Zynq-7020 · PYNQ-Z2", p: "Digital design in Verilog: SPI controllers, a RISC-V (PicoRV32) system-on-chip, live debugging with VIO/ILA, scripted in Tcl." },
+  { n: "Sub-GHz RF", ic: "RF", m: "TI CC1101 · 433.92 MHz", p: "Two-way radio links, 2-FSK and OOK, signal-strength measurement and bit-by-bit packet decoding on three different platforms." },
+  { n: "Sensors", ic: "SNS", m: "Pressure · temperature · IMU · piezo · GPS", p: "Reading, logging and cleaning real sensor data, then feeding it to dashboards and ML models." }
+];
 
 const PROJECTS = [
-  { title: "TPMS receiver SoC on an FPGA", vis: "fpga", blue: true,
-    plain: "I designed the inside of a chip that hears a car's tyre sensor and reads it, and ran it on an FPGA board.",
-    pts: ["Complete receiver system-on-chip: PicoRV32 RISC-V CPU, APB bus, 433 MHz receiver, 125 kHz LF transmitter, 12-bit ADC, power manager", "Frame format (modulation, rate, layout) is reprogrammable, so it isn't tied to one sensor", "Targets a PYNQ-Z2 (Zynq-7020) board, debugged over JTAG", "Wrote up the bugs I hit and how I debugged each one"],
+  { title: "RISC-V system-on-chip on an FPGA", vis: "fpga", blue: true,
+    plain: "I designed digital hardware, a small processor plus radio, ADC and power blocks, and ran it on an FPGA board.",
+    pts: ["Receiver SoC: PicoRV32 RISC-V CPU, APB bus, 433 MHz receiver, 125 kHz LF transmitter, 12-bit ADC, power manager, clocks", "Verilog SPI controller driving a CC1101 radio, debugged live with Vivado VIO/ILA and Tcl", "C firmware (RV32IM) built with GCC, running on my own SoC", "Frame format is reprogrammable, so one design works with different sensors"],
     tags: ["Verilog", "RISC-V", "Vivado", "SoC design"],
     links: [["Internship page", "internship.html#soc"], ["GitHub repo", "https://github.com/Ritwik-Mallavarapu/Complete-TPMS-Receiver-SoC-on-PYNQ-Z2-FPGA"]] },
-  { title: "Decoding a real tyre sensor", vis: "ook",
-    plain: "I caught the invisible radio bursts from a car's tyre sensor, then built tools to see, record and copy them.",
-    pts: ["FPGA + CC1101 radio decoded its first packet bit by bit: preamble, sync word 2D D4, length, payload \"Hi\", valid CRC (~4.8 kBaud)", "Rode in a Mahindra XUV 3XO with a Nano 33 BLE receiver to capture the factory sensor's bursts", "Python web dashboard: live signal strength, pulse widths, decoded bits, CSV logging", "ESP32 emulator that replays the captured signal, so the car's receiver hub thinks it's the real sensor"],
-    tags: ["RF", "CC1101", "Python", "ESP32"], links: [["Read the full story", "internship.html#capture"]] },
-  { title: "Intelligent Tyre with TinyML", vis: "tyre",
-    plain: "A tiny AI model meant to run on a thumb-sized board and spot slow leaks, punctures and the road type from tyre data.",
-    pts: ["Logged pressure and temperature from all four tyres of a Tata Tiago, plus GPS speed and position", "Labelled each road stretch by type using offline map data", "Ran an on-road load test (330 kg of sand) to see weight show up in tyre pressure", "Targets: slow leak, puncture, over/under-inflation, sensor fault, road type on an Arduino Nano 33 BLE"],
-    tags: ["TinyML", "Python", "Data", "Arduino"], links: [["Details", "internship.html#tinyml"]] },
-  { title: "Tyre vibration & bifurcations", vis: "bifurcation", blue: true,
-    plain: "Maths that predicts when a tyre's vibration suddenly changes behaviour, checked in four different software tools.",
-    pts: ["Nonlinear tyre-vibration model analysed with continuation methods", "Same model run in AUTO, XPPAUT, COCO and MATCONT and compared head to head", "Paper in preparation for Applied Physics Letters with IIT Dharwad co-authors"],
-    tags: ["Dynamics", "MATCONT", "AUTO", "LaTeX"], links: [["Research", "#research"]] },
-  { title: "Powering a sensor from the tyre itself", vis: "piezo",
-    plain: "Can the squeeze of a rolling tyre make enough electricity to run its own sensor? I built the rig to measure it.",
-    pts: ["Piezo element inside the tyre with an Arduino Nano 33 BLE Sense Rev2", "Streams harvested power, pressure, temperature and motion over Bluetooth", "Python dashboard with live plots and Excel export"],
-    tags: ["Energy harvesting", "BLE", "Sensors"], links: [["Details", "internship.html#piezo"]] },
-  { title: "Which roads wear tyres fastest?", vis: "network",
-    plain: "A systematic review of everything published on road type and tyre wear, with a script that finds and checks the papers.",
-    pts: ["Systematic review: \"Influence of Road Type on Tyre Wear\", prepared for IEEE Transactions on Intelligent Vehicles", "Colab pipeline querying Crossref, OpenAlex and Semantic Scholar to discover, verify and rank sources"],
-    tags: ["Literature review", "Python", "Colab"], links: [["Research", "#research"]] },
-  { title: "Fake-news detection, published", vis: "rssi", blue: true,
+  { title: "Edge AI on an Arduino", vis: "tyre",
+    plain: "I trained a small AI model and fit it onto an Arduino Nano 33 BLE, so the board makes decisions itself without a computer or the cloud.",
+    pts: ["Detects slow leaks, punctures, wrong inflation and sensor faults, and classifies road type", "Runs on an Arduino Nano 33 BLE (Nordic nRF52840 microcontroller)", "Trained on real multi-channel sensor logs (pressure, temperature, GPS) and on synthetic data", "Python data pipeline: cleaning, labelling with map data, training, export for the board"],
+    tags: ["Edge AI", "TinyML", "Arduino", "nRF52840"], links: [["Details", "internship.html#tinyml"]] },
+  { title: "433 MHz radio on three platforms", vis: "ook",
+    plain: "I got radios on Arduino, ESP32 and an FPGA to send, receive and decode real wireless signals, including a car's factory sensor.",
+    pts: ["Arduino Uno ↔ Nano 33 BLE link with CC1101 radios, including 5 V → 3.3 V level shifting", "Raw-capture firmware that records signal bursts and pulse widths in microseconds", "ESP32 firmware written at register level that replays a captured signal like the real device", "FPGA receiver decoded a packet bit by bit: preamble, sync word, length, payload, valid CRC"],
+    tags: ["RF", "CC1101", "ESP32", "Arduino"], links: [["Read the full story", "internship.html#capture"]] },
+  { title: "Bluetooth sensor node", vis: "piezo",
+    plain: "A Bluetooth board that measures how much power a piezo element generates and streams it live to a dashboard.",
+    pts: ["Arduino Nano 33 BLE Sense Rev2 with a piezo energy harvester", "Streams power, pressure, temperature and motion over Bluetooth Low Energy", "Python dashboard on the laptop with live plots and Excel export"],
+    tags: ["Bluetooth LE", "Sensors", "Energy harvesting"], links: [["Details", "internship.html#piezo"]] },
+  { title: "RF lab dashboard", vis: "rssi", blue: true,
+    plain: "Radio signals are invisible, so I built a web page that shows them live from my receiver.",
+    pts: ["Python program that controls the receiver board and serves a local web page", "Set frequency and modulation from the browser", "Live signal strength, pulse widths, decoded bits and graphs, all logged to CSV"],
+    tags: ["Python", "Web", "Instrumentation"], links: [["Details", "internship.html#dashboard"]] },
+  { title: "Fake-news detection, published", vis: "network",
     plain: "I compared two machine-learning methods for spotting fake news, on accuracy and speed. It's a peer-reviewed paper.",
-    pts: ["Logistic Regression vs Naive Bayes: accuracy, precision, recall and execution time", "Full pipeline in Python and scikit-learn: cleaning, features, training, evaluation", "Published in IJRASET, Vol. 13 Issue II, Feb 2025"],
+    pts: ["Logistic Regression vs Naive Bayes: accuracy, precision, recall and execution time", "Full pipeline in Python and scikit-learn", "Published in IJRASET, Vol. 13 Issue II, Feb 2025"],
     tags: ["Machine learning", "scikit-learn", "Published"], links: [["Read the paper", "https://doi.org/10.22214/ijraset.2025.67116"]] },
+  { title: "Nonlinear dynamics research", vis: "bifurcation",
+    plain: "Maths that predicts when a vibrating system suddenly changes behaviour, checked in four different software tools.",
+    pts: ["Bifurcation analysis of a nonlinear vibration model", "Same model run in AUTO, XPPAUT, COCO and MATCONT and compared", "Paper in preparation for Applied Physics Letters, plus a systematic review for IEEE T-IV"],
+    tags: ["Dynamics", "MATCONT", "Research"], links: [["Research", "#research"]] },
   { title: "Spinning seeds (ICIAM 2027)", vis: "samara",
     plain: "Why do maple-style seeds spin like helicopters as they fall? A flight model, presented as a poster.",
     pts: ["Flight model of samara autorotation", "Poster for ICIAM 2027, the International Congress on Industrial and Applied Mathematics"],
@@ -360,7 +393,7 @@ const PROJECTS = [
 const JOURNEY = [
   { yr: "2024", title: "Design, space & a first fellowship", pts: [["Apr", "Plaeto Trailblazer fellowship: 6 weeks of product design with a team of 8"], ["Oct", "NASA Space Apps Challenge, Belagavi"], ["Nov", "68th National School Games, U-19 chess"], ["24–25", "New York Academy of Sciences, Junior Academy member"]] },
   { yr: "2025", title: "First papers & national finals", pts: [["Feb", "Published in IJRASET: fake-news detection with ML"], ["Feb", "Published in IJNRD: study habits, social media and grades (300+ students surveyed)"], ["Jan", "Infinity maths: South Zone team-round winner, national finals in Mumbai"], ["2025", "Laptop repair & refurbishment internship in a live store"], ["2025", "IBM AI Developer · Google Cybersecurity certificates"]] },
-  { yr: "2026", title: "Research Intern, Entra Innovations", now: true, pts: [["→", "TPMS receiver SoC with a RISC-V CPU on an FPGA"], ["→", "Captured & decoded real tyre-sensor radio signals"], ["→", "Tyre data, TinyML and energy harvesting"], ["→", "Two papers and a review with IIT Dharwad"], ["+", "CS50x, CS50 AI, FPGA & Verilog courses"]] },
+  { yr: "2026", title: "Research Intern, Entra Innovations", now: true, pts: [["→", "RISC-V system-on-chip design on an FPGA"], ["→", "433 MHz receivers on Arduino, ESP32 and FPGA"], ["→", "Edge AI on Arduino · Bluetooth sensor nodes"], ["→", "Two papers and a review with IIT Dharwad"], ["+", "CS50x, CS50 AI, FPGA & Verilog courses"]] },
   { yr: "2027", title: "BE (Hons) Electrical Engineering, The University of Sydney", next: true, pts: [["Feb", "Starting at USyd"], ["Jul", "ICIAM 2027 poster"], ["Now", "Looking for internships, part-time roles and paid research"]] }
 ];
 
@@ -404,6 +437,7 @@ const CERTS = [
 
 /* ============================ RENDER ============================ */
 const { $, $$, esc } = Site;
+$("#hw").innerHTML = HARDWARE.map((h, i) => `<div class="hwc ${h.star ? "star" : ""}" data-reveal data-delay="${(i % 3) * .06}"><div class="top"><span class="chip">${esc(h.ic)}</span><span class="models">${esc(h.m)}</span></div><h3>${esc(h.n)}</h3><p>${esc(h.p)}</p></div>`).join("");
 $("#mq").innerHTML = [...MARQUEE, ...MARQUEE].map(m => `<span>${esc(m)}</span>`).join("");
 
 $("#stack").innerHTML = PROJECTS.map((p, i) => `

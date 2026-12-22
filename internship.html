@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Research Internship at Entra Innovations — Ritwik Mallavarapu</title>
-<meta name="description" content="Everything Ritwik Mallavarapu did as a research intern at Entra Innovations (IIT Dharwad): tyre-sensor radio capture, a RISC-V TPMS receiver SoC on an FPGA, TinyML, energy harvesting and research papers.">
+<meta name="description" content="Electronics and embedded systems work by Ritwik Mallavarapu at Entra Innovations (IIT Dharwad): a RISC-V SoC on an FPGA, 433 MHz RF on Arduino, ESP32 and FPGA, edge AI on Arduino, Bluetooth sensor nodes and research papers.">
 <meta name="theme-color" content="#0A0A0B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0B'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%23FF2B2B'%3ERM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -151,12 +151,12 @@
   </div>
   <h1 class="t" data-split="now" data-delay=".1">Entra<br><span class="serif">Innovations</span></h1>
   <div>
-    <p class="lead" data-reveal data-delay=".4" style="max-width:780px;font-size:clamp(20px,2vw,28px);margin-bottom:34px">I spent my internship teaching hardware to <span class="serif" style="color:var(--red)">listen</span> to the radio sensors inside car tyres, and then using tyre data to do real research.</p>
+    <p class="lead" data-reveal data-delay=".4" style="max-width:820px;font-size:clamp(20px,2vw,28px);margin-bottom:34px">An <span class="serif" style="color:var(--red)">electronics</span> internship. I designed RF receivers, FPGA hardware, microcontroller firmware and edge AI, and tested all of it on a real-world system: the radio sensors inside car tyres.</p>
     <div class="facts" data-reveal data-delay=".5">
       <div><b>Entra Innovations</b><span>Incubated at IIT Dharwad</span></div>
       <div><b>Dr. Nagaveni S</b><span>Supervisor · EECE, IIT Dharwad</span></div>
       <div><b>Research Intern</b><span>Hardware, RF, embedded &amp; research</span></div>
-      <div><b>Focus</b><span>Tyre-pressure monitoring systems (TPMS)</span></div>
+      <div><b>Focus</b><span>Electronics &amp; embedded systems · tested on vehicle sensors</span></div>
     </div>
   </div>
 </section>
@@ -165,10 +165,10 @@
 <section class="sec wrap" id="story">
   <div class="explain">
     <div>
-      <div class="label muted" style="margin-bottom:22px">( The idea in 30 seconds )</div>
+      <div class="label muted" style="margin-bottom:22px">( The test case in 30 seconds )</div>
       <h2 class="h-l" data-split>How a tyre<br><span class="serif accent">talks</span></h2>
       <p class="lead muted" style="margin-top:24px" data-reveal>Modern cars have a small sensor inside every tyre. Every so often it sends a short radio burst at <b style="color:var(--ink)">433.92 MHz</b> saying "my pressure is X, my temperature is Y". A receiver in the car catches it and warns the driver if something is wrong.</p>
-      <p class="lead muted" style="margin-top:16px" data-reveal>Nobody publishes how these bursts are coded. My job was to <b style="color:var(--ink)">catch them, understand them, and build a receiver that can be reprogrammed for any sensor.</b></p>
+      <p class="lead muted" style="margin-top:16px" data-reveal>Nobody publishes how these bursts are coded, which makes them a great electronics problem. My job was to <b style="color:var(--ink)">build the hardware and firmware to catch them, decode them, and make a receiver that can be reprogrammed for any sensor.</b> Tyres were the test case; the work was electronics.</p>
     </div>
     <svg class="flow" viewBox="0 0 640 380" role="img" aria-label="Tyre sensor sends radio waves to a receiver chip, which shows pressure and temperature">
       <g font-family="JetBrains Mono" font-size="12" fill="#8E8D89">
@@ -237,7 +237,7 @@
     <div class="sec-top"><h2 class="h-l" data-split>What I can<br><span class="serif">do now</span></h2><p class="lead" style="color:#D5DEFF" data-reveal>Skills I used for real, not just read about.</p></div>
     <div class="skillgrid">
       <div class="sg" data-reveal><h4>Digital hardware</h4><div><span>Verilog</span><span>Vivado 2025.1</span><span>VIO / ILA debug</span><span>SoC integration</span><span>APB bus</span><span>Simulation</span><span>JTAG</span></div></div>
-      <div class="sg" data-reveal data-delay=".06"><h4>RF &amp; embedded</h4><div><span>CC1101</span><span>2-FSK / OOK</span><span>SPI</span><span>Arduino Nano 33 BLE</span><span>ESP32</span><span>BLE</span><span>RISC-V C firmware</span></div></div>
+      <div class="sg" data-reveal data-delay=".06"><h4>RF &amp; embedded</h4><div><span>CC1101</span><span>2-FSK / OOK</span><span>SPI</span><span>Arduino</span><span>ESP32</span><span>Nordic nRF52</span><span>Bluetooth LE</span><span>Edge AI</span><span>RISC-V C firmware</span></div></div>
       <div class="sg" data-reveal data-delay=".12"><h4>Software &amp; data</h4><div><span>Python</span><span>Tcl scripting</span><span>Web dashboards</span><span>TinyML</span><span>GPS / map data</span><span>Colab pipelines</span></div></div>
       <div class="sg" data-reveal data-delay=".18"><h4>Research</h4><div><span>AUTO</span><span>XPPAUT</span><span>COCO</span><span>MATCONT</span><span>Mathematica</span><span>LaTeX / Overleaf</span><span>Systematic reviews</span></div></div>
     </div>
@@ -292,12 +292,12 @@ const CH = [
     did: ["PicoRV32 CPU connected to peripherals through an APB bridge", "433 MHz receiver, 125 kHz low-frequency transmitter (to wake sensors), 12-bit ADC, power manager and clock generation", "Frame format (modulation, rate, layout) is reprogrammable, so it works with unknown sensors", "Built for thorough simulation and FPGA testing, with outputs read over JTAG"],
     res: ["Published on GitHub with the issues I hit and how I debugged each one"], tags: ["SoC architecture", "APB", "Verification"], soc: true,
     link: ["Open the repository", "https://github.com/Ritwik-Mallavarapu/Complete-TPMS-Receiver-SoC-on-PYNQ-Z2-FPGA"] },
-  { id: "tinyml", title: "Tyre data & TinyML", plain: "I collected real tyre data from a car and built a small AI model meant to spot problems and road types.",
-    did: ["Logged pressure and temperature from all four tyres of a Tata Tiago, with GPS speed and position", "Labelled road types from GPS using offline map data (when online map servers were blocked)", "Loaded about 330 kg of sand into the car to see the load appear in tyre pressure", "Model targets: slow leak, puncture, over/under-inflation, sensor fault and road type, sized for an Arduino Nano 33 BLE", "Also built a model on synthetic data for road type and tyre imbalance"],
-    res: ["A proof of concept, with a clear path to a bigger labelled dataset with motion (IMU) data"], tags: ["TinyML", "Python", "GPS", "Data cleaning"], vis: ["tyre", "pressure readings from a rolling tyre"] },
-  { id: "piezo", title: "Can a tyre power its own sensor?", plain: "Tyre sensors run on batteries. I tested whether a piezo strip squeezed by the rolling tyre could make enough power instead.",
+  { id: "tinyml", title: "Edge AI on an Arduino", plain: "I built a small AI model that runs on the Arduino itself, so the board can spot problems in sensor data without a computer or the cloud.",
+    did: ["Model for an Arduino Nano 33 BLE (Nordic nRF52840): detects slow leaks, punctures, wrong inflation and sensor faults, and classifies road type", "Training data: pressure and temperature from all four tyres of a Tata Tiago, with GPS speed and position", "Labelled road types from GPS using offline map data (when online map servers were blocked)", "Loaded about 330 kg of sand into the car to see the load appear in tyre pressure", "Model targets: slow leak, puncture, over/under-inflation, sensor fault and road type, sized for an Arduino Nano 33 BLE", "Also built a model on synthetic data for road type and tyre imbalance"],
+    res: ["A proof of concept, with a clear path to a bigger labelled dataset with motion (IMU) data"], tags: ["Edge AI", "TinyML", "Arduino", "Python"], vis: ["tyre", "pressure readings from a rolling tyre"] },
+  { id: "piezo", title: "A Bluetooth sensor node for energy harvesting", plain: "A Bluetooth board that measures how much power a piezo element makes when it's squeezed, to see if a sensor could power itself instead of using a battery.",
     did: ["Piezo element inside the tyre, connected to an Arduino Nano 33 BLE Sense Rev2", "Measures harvested power, plus pressure, temperature and motion", "Sends everything over Bluetooth to a Python dashboard with Excel export"],
-    res: ["A rig focused on measuring harvested power as accurately as possible"], tags: ["Energy harvesting", "BLE", "Sensors"], vis: ["piezo", "piezo pulses charging a store"] },
+    res: ["A rig focused on measuring harvested power as accurately as possible"], tags: ["Bluetooth LE", "Arduino", "Sensors", "Energy harvesting"], vis: ["piezo", "piezo pulses charging a store"] },
   { id: "research", title: "Writing the research", plain: "Hardware tells you what happens. Maths and literature explain why. I worked on both.",
     did: ["Tyre-vibration paper for Applied Physics Letters: one nonlinear model analysed in AUTO, XPPAUT, COCO and MATCONT, results compared", "Systematic review \"Influence of Road Type on Tyre Wear\", prepared for IEEE Transactions on Intelligent Vehicles", "Automated literature pipeline in Colab using Crossref, OpenAlex and Semantic Scholar to find, verify and rank sources"],
     res: ["Co-authored with Dr. Nagaveni S and colleagues at IIT Dharwad"], tags: ["Bifurcation analysis", "LaTeX", "Literature review"], vis: ["bifurcation", "a bifurcation diagram: behaviour splitting as a parameter changes"] }
