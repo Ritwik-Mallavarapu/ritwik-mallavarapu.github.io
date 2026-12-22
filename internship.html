@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Research Internship at Entra Innovations — Ritwik Mallavarapu</title>
-<meta name="description" content="Electronics and embedded systems work by Ritwik Mallavarapu at Entra Innovations (IIT Dharwad): a RISC-V SoC on an FPGA, 433 MHz RF on Arduino, ESP32 and FPGA, edge AI on Arduino, Bluetooth sensor nodes and research papers.">
+<meta name="description" content="Electronics and embedded systems work by Ritwik Mallavarapu at Entra Innovations (IIT Dharwad): a RISC-V SoC on an FPGA, edge AI on Arduino Nano 33 BLE, sensor systems, radio links on Arduino, ESP32 and FPGA, and research papers.">
 <meta name="theme-color" content="#0A0A0B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0B'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%23FF2B2B'%3ERM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -132,7 +132,7 @@
 <script src="assets/main.js" defer></script>
 </head>
 <body>
-<div class="preloader" aria-hidden="true"><div class="pl-top label"><span>Ritwik Mallavarapu</span><span>Internship</span></div><div class="label" style="color:var(--muted)">Loading the log…</div><div class="pl-count">000</div><div class="pl-bar"></div></div>
+<div class="preloader" aria-hidden="true"><div class="pl-top label"><span>Ritwik Mallavarapu</span><span>Internship</span></div><div class="label" style="color:var(--muted)">Booting up…</div><div class="pl-count">000</div><div class="pl-bar"></div></div>
 <div class="cursor"><span></span></div>
 
 <header class="header">
@@ -167,7 +167,7 @@
     <div>
       <div class="label muted" style="margin-bottom:22px">( The test case in 30 seconds )</div>
       <h2 class="h-l" data-split>How a tyre<br><span class="serif accent">talks</span></h2>
-      <p class="lead muted" style="margin-top:24px" data-reveal>Modern cars have a small sensor inside every tyre. Every so often it sends a short radio burst at <b style="color:var(--ink)">433.92 MHz</b> saying "my pressure is X, my temperature is Y". A receiver in the car catches it and warns the driver if something is wrong.</p>
+      <p class="lead muted" style="margin-top:24px" data-reveal>Modern cars have a small sensor inside every tyre. Every so often it sends a short radio burst saying "my pressure is X, my temperature is Y". A receiver in the car catches it and warns the driver if something is wrong.</p>
       <p class="lead muted" style="margin-top:16px" data-reveal>Nobody publishes how these bursts are coded, which makes them a great electronics problem. My job was to <b style="color:var(--ink)">build the hardware and firmware to catch them, decode them, and make a receiver that can be reprogrammed for any sensor.</b> Tyres were the test case; the work was electronics.</p>
     </div>
     <svg class="flow" viewBox="0 0 640 380" role="img" aria-label="Tyre sensor sends radio waves to a receiver chip, which shows pressure and temperature">
@@ -180,7 +180,7 @@
         <!-- waves -->
         <path class="wave" d="M150 170 Q 200 120 250 170 T 350 170" fill="none" stroke="#FF2B2B" stroke-width="2.5"/>
         <path class="wave" d="M150 200 Q 200 250 250 200 T 350 200" fill="none" stroke="#FF2B2B" stroke-width="2.5" style="animation-delay:-.4s"/>
-        <text x="190" y="120">2 · 433.92 MHz burst</text>
+        <text x="200" y="120">2 · radio burst</text>
         <!-- receiver -->
         <rect x="360" y="120" width="130" height="140" rx="14" fill="#1D4BFF"/>
         <text x="374" y="150" fill="#fff" font-size="13">RECEIVER</text>
@@ -203,9 +203,9 @@
 <!-- STATS -->
 <section class="dark">
   <div class="band">
-    <div><b data-count="433.92" data-dec="2">0</b><small>MHz radio band I captured and decoded</small></div>
+    <div><b data-count="4">0</b><small>platforms: FPGA, Arduino Nano 33 BLE, nRF, ESP32</small></div>
     <div><b data-count="2">0</b><small>RISC-V system-on-chip designs for the PYNQ-Z2 FPGA</small></div>
-    <div><b data-count="4.8" data-dec="1">0</b><small>kBaud: speed of the first packet I decoded bit by bit</small></div>
+    <div><b data-count="10">0</b><small>chapters of hands-on electronics work</small></div>
     <div><b data-count="3">0</b><small>papers &amp; posters in progress with IIT Dharwad</small></div>
   </div>
 </section>
@@ -236,8 +236,8 @@
   <div class="wrap">
     <div class="sec-top"><h2 class="h-l" data-split>What I can<br><span class="serif">do now</span></h2><p class="lead" style="color:#D5DEFF" data-reveal>Skills I used for real, not just read about.</p></div>
     <div class="skillgrid">
-      <div class="sg" data-reveal><h4>Digital hardware</h4><div><span>Verilog</span><span>Vivado 2025.1</span><span>VIO / ILA debug</span><span>SoC integration</span><span>APB bus</span><span>Simulation</span><span>JTAG</span></div></div>
-      <div class="sg" data-reveal data-delay=".06"><h4>RF &amp; embedded</h4><div><span>CC1101</span><span>2-FSK / OOK</span><span>SPI</span><span>Arduino</span><span>ESP32</span><span>Nordic nRF52</span><span>Bluetooth LE</span><span>Edge AI</span><span>RISC-V C firmware</span></div></div>
+      <div class="sg" data-reveal><h4>FPGA &amp; digital hardware</h4><div><span>PYNQ-Z2 (Zynq-7020)</span><span>Virtex-7</span><span>Verilog</span><span>Vivado 2025.1</span><span>VIO / ILA debug</span><span>SoC integration</span><span>APB bus</span><span>Simulation</span><span>JTAG</span></div></div>
+      <div class="sg" data-reveal data-delay=".06"><h4>Embedded &amp; radio</h4><div><span>Arduino Nano 33 BLE</span><span>Nordic nRF</span><span>ESP32</span><span>RISC-V C firmware</span><span>Edge AI</span><span>Sensor systems</span><span>Bluetooth LE</span><span>SPI</span><span>CC1101 radio</span></div></div>
       <div class="sg" data-reveal data-delay=".12"><h4>Software &amp; data</h4><div><span>Python</span><span>Tcl scripting</span><span>Web dashboards</span><span>TinyML</span><span>GPS / map data</span><span>Colab pipelines</span></div></div>
       <div class="sg" data-reveal data-delay=".18"><h4>Research</h4><div><span>AUTO</span><span>XPPAUT</span><span>COCO</span><span>MATCONT</span><span>Mathematica</span><span>LaTeX / Overleaf</span><span>Systematic reviews</span></div></div>
     </div>
