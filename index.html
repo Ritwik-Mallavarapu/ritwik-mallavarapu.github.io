@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0B'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%23FF2B2B'%3ERM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=202612220952">
+<link rel="stylesheet" href="assets/style.css?v=202612221350">
 <style>
 /* ---------- hero ---------- */
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:90px var(--pad) 24px;position:relative;overflow:hidden}
@@ -70,6 +70,48 @@
 .fpoints h4{font-size:19px;font-weight:600;margin-bottom:6px;letter-spacing:-.01em}
 .fpoints p{font-size:15px;color:var(--nmuted);line-height:1.45}
 @media(max-width:900px){.fpoints{grid-template-columns:1fr}}
+
+/* ---------- places: internships / school / chess ---------- */
+.places{display:grid;gap:clamp(20px,3vw,32px)}
+.place{display:grid;grid-template-columns:1.05fr 1fr;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--paper2)}
+.place.rev .ptext{order:2}
+.place.blue{background:var(--blue);border-color:transparent;color:#fff}
+.ptext{padding:clamp(24px,3.5vw,52px);display:flex;flex-direction:column;gap:16px}
+.ptext .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.ptext h3{font-size:clamp(32px,4vw,60px);font-weight:700;letter-spacing:-.045em;line-height:.95}
+.ptext .role{font-size:17px;font-weight:600}
+.ptext .role span{color:var(--muted);font-weight:500}
+.place.blue .ptext .role span{color:#D5DEFF}
+.ptext .plain{font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.8vw,26px);line-height:1.28}
+.ptext h5{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-top:4px}
+.place.blue .ptext h5{color:#fff}
+.ptext ul{list-style:none;display:grid;gap:9px;font-size:15.5px;color:#d6d5d0}
+.place.blue .ptext ul{color:#E3E9FF}
+.ptext li{padding-left:22px;position:relative;line-height:1.45}
+.ptext li::before{content:"";position:absolute;left:0;top:.68em;width:10px;height:2px;background:var(--red)}
+.place.blue .ptext li::before{background:#fff}
+.ptext .tags{display:flex;flex-wrap:wrap;gap:6px}
+.place.blue .pill{border-color:#ffffff55}
+.ptext .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.pgal{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:1fr 1fr;gap:6px;padding:6px;min-height:440px}
+.pgal .ph:first-child{grid-row:1/3}
+.ph{position:relative;border-radius:20px;overflow:hidden;background:repeating-linear-gradient(135deg,#ffffff07 0 12px,transparent 12px 24px),#131315;cursor:zoom-in}
+.place.blue .ph{background:repeating-linear-gradient(135deg,#ffffff10 0 12px,transparent 12px 24px),#1438d8}
+.ph .soon{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#ffffff55}
+.ph .soon i{font-style:normal;font-size:26px;opacity:.6}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.ph:hover img{transform:scale(1.05)}
+.ph:not(.has){cursor:default}
+@media(max-width:900px){.place{grid-template-columns:1fr}.place.rev .ptext{order:0}.pgal{min-height:300px}}
+/* chess results */
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:clamp(20px,3vw,32px)}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr 1fr}}
+.ctile{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--paper2);display:flex;flex-direction:column;gap:10px;min-height:170px}
+.ctile b{font-size:clamp(40px,4.4vw,64px);font-weight:800;letter-spacing:-.05em;line-height:.9}
+.ctile p{font-size:15px;color:#d6d5d0;line-height:1.35;margin-top:auto}
+.ctile span{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ctile.hi{background:var(--red);border-color:transparent;color:#0A0A0B}
+.ctile.hi p{color:#1a0505}.ctile.hi span{color:#3a0b0b}
 
 /* ---------- stacked work cards ---------- */
 .stack{display:flex;flex-direction:column;gap:clamp(24px,4vw,40px)}
@@ -171,7 +213,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="assets/main.js?v=202612220952" defer></script>
+<script src="assets/main.js?v=202612221350" defer></script>
 </head>
 <body>
 
@@ -186,13 +228,13 @@
 <header class="header">
   <a href="#top" class="logo">RM<span class="serif" style="font-size:20px">©</span></a>
   <nav>
-    <a href="#hardware">Hardware</a><a href="#work">Work</a><a href="internship.html">Internship</a><a href="#journey">Journey</a><a href="#research">Research</a><a href="#beyond">Community</a><a href="#certificates">Certificates</a>
+    <a href="#hardware">Hardware</a><a href="#internships">Internships</a><a href="#work">Work</a><a href="#school">School</a><a href="#chess">Chess</a><a href="#research">Research</a><a href="#certificates">Certificates</a>
   </nav>
   <a href="#contact" class="cta">Let's talk</a>
   <button class="menu-btn">Menu</button>
 </header>
 <div class="mobile-menu">
-  <a href="#work">Work</a><a href="internship.html">Internship</a><a href="#journey">Journey</a><a href="#research">Research</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
+  <a href="#hardware">Hardware</a><a href="#internships">Internships</a><a href="#work">Work</a><a href="#school">School</a><a href="#chess">Chess</a><a href="#research">Research</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
 </div>
 
 <!-- ================= HERO ================= -->
@@ -234,33 +276,13 @@
   <div class="hw" id="hw"></div>
 </section>
 
-<!-- ================= FEATURED INTERNSHIP ================= -->
-<section id="internship-feature">
-  <div class="feature dark" data-vis-host data-cursor="open">
-    <canvas data-vis="network" aria-hidden="true"></canvas>
-    <div class="inner">
-      <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
-        <span class="pill" style="border-color:#ffffff55">★ Featured · 2026</span>
-        <span class="label">Entra Innovations — incubated at IIT Dharwad</span>
-      </div>
-      <h2 class="h-xl" data-split>Research<br>Internship <span class="serif">at Entra</span></h2>
-      <p class="lead" data-reveal>Electronics and embedded systems work with Dr. Nagaveni S (EECE, IIT Dharwad): RF receivers, FPGA hardware design, microcontroller firmware and edge AI, tested on real vehicle sensors (tyre-pressure monitoring).</p>
-      <div class="fpoints">
-        <div data-reveal><h4>Designed a RISC-V chip on an FPGA</h4><p>A complete receiver system-on-chip with a RISC-V processor, written in Verilog and run on a PYNQ-Z2 FPGA.</p></div>
-        <div data-reveal data-delay=".08"><h4>Ran AI on a microcontroller</h4><p>An edge AI model on an Arduino Nano 33 BLE that classifies sensor data on the board itself, with no computer or cloud.</p></div>
-        <div data-reveal data-delay=".16"><h4>Built sensor systems &amp; radio links</h4><p>Bluetooth sensor nodes and wireless links across Arduino, ESP32 and the FPGA, down to decoding packets bit by bit.</p></div>
-      </div>
-      <div class="fstats">
-        <div><b data-count="2">0</b><small>RISC-V system-on-chip designs for an FPGA</small></div>
-        <div><b data-count="4">0</b><small>platforms: FPGA, Arduino Nano 33 BLE, nRF, ESP32</small></div>
-        <div><b data-count="3">0</b><small>papers &amp; posters in progress with IIT Dharwad</small></div>
-      </div>
-      <div style="margin-top:40px;display:flex;gap:12px;flex-wrap:wrap">
-        <a href="internship.html" class="btn solid" data-magnetic>See everything I did <span class="arr">→</span></a>
-        <a href="https://github.com/Ritwik-Mallavarapu/Complete-TPMS-Receiver-SoC-on-PYNQ-Z2-FPGA" target="_blank" rel="noopener" class="btn line" data-magnetic>SoC on GitHub <span class="arr">→</span></a>
-      </div>
-    </div>
+<!-- ================= INTERNSHIPS ================= -->
+<section class="sec wrap" id="internships" style="padding-top:0">
+  <div class="sec-top">
+    <h2 class="h-l" data-split>Internships<span class="serif accent">.</span></h2>
+    <p class="lead muted" data-reveal>Three internships, from product design to laptop repair to FPGA chip design.</p>
   </div>
+  <div class="places" id="internList"></div>
 </section>
 
 <!-- ================= WORK ================= -->
@@ -272,7 +294,26 @@
   <div class="stack" id="stack"></div>
 </section>
 
-<!-- ================= JOURNEY (horizontal) ================= -->
+<!-- ================= SCHOOL ================= -->
+<section class="sec wrap" id="school" style="padding-top:0">
+  <div class="sec-top">
+    <h2 class="h-l" data-split>School</h2>
+    <p class="lead muted" data-reveal>Two schools in Bengaluru: IGCSE for grades 9–10, then the IB Diploma for grades 11–12.</p>
+  </div>
+  <div class="places" id="schoolList"></div>
+</section>
+
+<!-- ================= CHESS ================= -->
+<section class="sec wrap" id="chess" style="padding-top:0">
+  <div class="sec-top">
+    <h2 class="h-l" data-split>Chess<span class="serif accent"> ♞</span></h2>
+    <p class="lead muted" data-reveal>Competitive player since 2022, and an organiser of tournaments with 400+ players.</p>
+  </div>
+  <div class="cgrid" id="chessGrid"></div>
+  <div class="places" id="chessList"></div>
+</section>
+
+<!-- ================= JOURNEY ================= -->
 <section class="sec wrap" id="journey" style="padding-top:0">
   <div class="sec-top">
     <h2 class="h-l" data-split>The<br><span class="serif accent">journey</span></h2>
@@ -312,7 +353,7 @@
 
 <!-- ================= BEYOND ================= -->
 <section class="sec wrap" id="beyond" style="padding-top:0">
-  <div class="sec-top"><h2 class="h-l" data-split>Community,<br><span class="serif accent">leadership &amp; school</span></h2><p class="lead muted" data-reveal>What I do outside the lab, and what I built and led at school.</p></div>
+  <div class="sec-top"><h2 class="h-l" data-split>Community &amp;<br><span class="serif accent">competitions</span></h2><p class="lead muted" data-reveal>Volunteering, competitions and programmes outside school and work.</p></div>
   <div class="beyond" id="beyondGrid"></div>
 </section>
 
@@ -391,7 +432,7 @@ const PROJECTS = [
 const JOURNEY = [
   { yr: "2027", sub: "Next", next: true, title: "BE (Hons) Electrical Engineering, The University of Sydney", pts: [["Feb", "Starting at USyd, focusing on electronics"], ["Jul", "Poster at ICIAM 2027"], ["Now", "Open to internships, part-time roles and paid research"]] },
   { yr: "2026", sub: "Now", now: true, title: "Research Intern, Entra Innovations", pts: [["FPGA", "RISC-V system-on-chip designed in Verilog on a PYNQ-Z2"], ["Edge AI", "AI model running on an Arduino Nano 33 BLE"], ["Sensors", "Bluetooth sensor nodes on nRF-based boards"], ["Radio", "Wireless links on Arduino, ESP32 and FPGA"], ["Research", "Two papers and a review with IIT Dharwad"], ["Learning", "Own Virtex-7 FPGA board · CS50x, CS50 AI, FPGA, Verilog & electronics courses"]] },
-  { yr: "2025", sub: "Publish & compete", title: "Two published papers and a national final", pts: [["Feb", "IJRASET: fake-news detection with machine learning"], ["Feb", "IJNRD: study habits, social media and grades (300+ students)"], ["Jan", "Infinity maths: South Zone team-round winner, national finals in Mumbai"], ["Work", "Laptop repair & refurbishment internship: hands-on hardware diagnostics"], ["Service", "Sarvodaya NGO: led awareness sessions on intellectual disabilities"], ["Certs", "IBM AI Developer · Google Cybersecurity"]] },
+  { yr: "2025", sub: "Publish & compete", title: "Two published papers and a national final", pts: [["Feb", "IJRASET: fake-news detection with machine learning"], ["Feb", "IJNRD: study habits, social media and grades (300+ students)"], ["Jan", "Infinity maths: South Zone team-round winner, national finals in Mumbai"], ["Work", "Dad&Dude internship: laptop repair & refurbishment"], ["Service", "Sarvodaya NGO: led awareness sessions on intellectual disabilities"], ["Certs", "IBM AI Developer · Google Cybersecurity"]] },
   { yr: "2024", sub: "Lead & build", title: "Leadership and a first fellowship", pts: [["Lead", "Head organiser of a 400+ player school chess tournament (team of 22)"], ["Lead", "Finance Head, GEARMUN: budgets, vendors and 3 days of catering"], ["Apr", "Plaeto Trailblazer fellowship: product design in a team of 8"], ["AI", "Intel AI Fundamentals: 3 weeks of hands-on model training"], ["Chess", "68th National School Games, U-19 · Sudoku Champs national round"]] },
   { yr: "2023", sub: "Start", title: "Building, pitching and teaching", pts: [["Win", "Build-It Blitz: 1st place for a working engineering prototype"], ["Pitch", "MADvertising (mini Shark Tank): 2nd place"], ["Service", "ThinkSharp Foundation: design-thinking workshops for rural students in Rajasthan"], ["Volunteer", "GEARMUN: logistics and delegate support"]] }
 ];
@@ -399,16 +440,59 @@ const JOURNEY = [
 const BEYOND = [
   { c: "Community · 2023", t: "ThinkSharp Foundation", p: "Ran design-thinking workshops (remote) for middle-school students in rural Rajasthan, teaching real-world problem solving." },
   { c: "Community · 2025", t: "Sarvodaya NGO", p: "Led awareness sessions on intellectual disabilities for young teens, building inclusion and empathy." },
-  { c: "Leadership · 2024", t: "Head organiser, 400+ player chess tournament", p: "Ran registration, venue, equipment and a core team of 2 co-heads and 20 volunteers." },
-  { c: "Leadership · 2024", t: "Finance Head, GEARMUN", p: "Procurement, vendor negotiation and budgets for a multi-day MUN; ran food and drinks for 3 days with 6 volunteers." },
-  { c: "Engineering · 2023", t: "Build-It Blitz: 1st place", p: "Designed and built a working engineering prototype against the clock." },
-  { c: "Business · 2023", t: "MADvertising: 2nd place", p: "A marketing pitch and business plan for a product, in a mini Shark Tank format." },
   { c: "Maths · 2025", t: "Infinity national finals, Mumbai", p: "Won the South Zone team round (Advanced) of Infinity by Aditya Birla World Academy and BITS Pilani, then competed nationally." },
-  { c: "Work · 2025", t: "Laptop repair internship", p: "Diagnosed, repaired and refurbished laptops in a live store: hardware faults and software reinstalls." },
-  { c: "Fellowship · 2024", t: "Plaeto Trailblazer", p: "Six weeks of product design in a team of 8: materials, colourways and user-driven design." },
-  { c: "Science · 2024–25", t: "NYAS Junior Academy", p: "Member of the New York Academy of Sciences Junior Academy." },
-  { c: "Chess · 2024", t: "National School Games", p: "Qualified for the 68th National School Games, U-19 chess, scoring 4.5/6." }
+  { c: "Programme · 2024", t: "Intel AI Fundamentals", p: "Three weeks on AI principles, data handling and hands-on training of machine-learning models." },
+  { c: "Science · 2024–25", t: "NYAS Junior Academy", p: "Member of the New York Academy of Sciences Junior Academy." }
 ];
+
+/* Photos: drop files into images/<folder>/1.jpg, 2.jpg, 3.jpg (see README). Missing ones show a placeholder. */
+const INTERNSHIPS = [
+  { id: "entra", blue: true, when: "2026", h: "Entra Innovations", role: "Research Intern", where: "Incubated at IIT Dharwad · with Dr. Nagaveni S (EECE)",
+    plain: "Electronics and embedded systems: FPGA chip design, edge AI on microcontrollers, sensor systems and radio links.",
+    did: ["Designed a RISC-V system-on-chip in Verilog and ran it on a PYNQ-Z2 FPGA", "Built an edge AI model that runs on an Arduino Nano 33 BLE", "Bluetooth sensor nodes on Nano 33 BLE Sense Rev2 (Nordic nRF52840)", "Radio links on Arduino, ESP32 and the FPGA, decoding packets bit by bit", "Two papers and a systematic review with IIT Dharwad"],
+    tags: ["FPGA", "RISC-V", "Edge AI", "nRF", "ESP32"], photos: "entra",
+    links: [["See everything I did", "internship.html"], ["SoC on GitHub", "https://github.com/Ritwik-Mallavarapu/Complete-TPMS-Receiver-SoC-on-PYNQ-Z2-FPGA"]] },
+  { id: "dad-and-dude", rev: true, when: "2025", h: "Dad&Dude", role: "Intern", where: "Laptop repair & refurbishment startup, Bengaluru",
+    plain: "A startup that repairs and refurbishes laptops for education and low-income markets. I worked hands-on in a real store.",
+    did: ["Diagnosed, repaired and refurbished laptops: hardware faults and software reinstallation", "Shadowed technicians to learn hardware diagnostics end to end", "Helped develop an AI-powered training programme for student-led laptop repairs", "Prototyped the AI model's training flow and wrote support documentation for pilot testing"],
+    tags: ["Hardware diagnostics", "Repair", "AI training"], photos: "dad-and-dude" },
+  { id: "plaeto", when: "Apr–May 2024", h: "Plaeto", role: "Trailblazer Fellow", where: "Footwear design company, Bengaluru",
+    plain: "A footwear company focused on ergonomic, sustainable shoe design. I worked on product design in a team of eight.",
+    did: ["Product design project to tell shoes and sneakers apart, in a team of 8", "Contributed to product-line updates: materials and colourways based on user needs and trends", "Learned consumer-driven design strategy and sustainable production methods"],
+    tags: ["Product design", "Teamwork", "Sustainability"], photos: "plaeto", cert: "plaeto-trailblazer" }
+];
+
+const SCHOOLS = [
+  { id: "indus", when: "2024 – 2026 · Grades 11–12", h: "Indus International School", role: "IB Diploma Programme", where: "Bengaluru",
+    plain: "Higher Level Computer Science, Mathematics AA and Physics, where I started publishing research.",
+    sub: [["Subjects", "HL: Computer Science, Mathematics AA, Physics · SL: English, Spanish ab initio, Economics"]],
+    did: ["Published a peer-reviewed ML paper on fake-news detection (IJRASET), mentored by the Head of Computer Science", "Co-authored a published maths paper (IJNRD) with the maths department: a survey of 300+ students analysed with chi-square tests and regression"],
+    tags: ["IB Diploma", "Computer Science HL", "Research"], photos: "indus" },
+  { id: "gear", rev: true, when: "2022 – 2024 · Grades 9–10", h: "GEAR Innovative International School", role: "IGCSE", where: "Bengaluru",
+    plain: "Where I first built, pitched and led things: engineering challenges, a business pitch and running a Model UN's finances.",
+    sub: [["Subjects", "Maths (Extended), Additional Maths, Physics, Chemistry, ICT, Global Perspectives, English"]],
+    did: ["Build-It Blitz (Resurgence 2023): 1st place for a working engineering prototype built under time pressure", "MADvertising mini Shark Tank (Resurgence 2023): 2nd place for a product pitch and business plan", "Finance Head, GEARMUN (2024): procurement, vendor negotiation, budgets and 3 days of catering with 6 volunteers", "Volunteer, GEARMUN (2023): logistics and delegate support", "Valour '23 sports fest: chess organising committee · Annual Sports Day chess and badminton"],
+    tags: ["IGCSE", "Engineering", "Leadership"], photos: "gear" }
+];
+
+const CHESS_RESULTS = [
+  { b: "4.5/6", t: "68th National School Games (SGFI), U-19, Kolkata", y: "2024 · Nationals", hi: true },
+  { b: "77th", t: "U-15 National Chess Championship", y: "National" },
+  { b: "9th", t: "Karnataka State Schools Chess, U-15", y: "State" },
+  { b: "2nd", t: "Inter-school tournament, National Public School HSR", y: "2022 · Inter-school" },
+  { b: "1st", t: "Annual Sports Day chess, GEAR", y: "School" },
+  { b: "3rd", t: "Intra-school team tournament", y: "School" },
+  { b: "4th", t: "Intra-school U-17", y: "School" },
+  { b: "6th", t: "ISSO chess tournament", y: "Inter-school" }
+];
+const CHESS = [
+  { id: "chess", when: "2022 – present", h: "Player & organiser", role: "Chess", where: "Bengaluru",
+    plain: "I play competitively and I like running tournaments just as much: pairings, time controls, venues and volunteers.",
+    did: ["Head organiser of a school chess tournament with 400+ players (2024): registration, venue setup, equipment and a core team of 2 co-heads and 20 volunteers", "Organised a 25-player tournament (2024): match coordination, time control and scorekeeping", "Chess organising committee for Valour '23, the GEAR sports fest", "Qualified for the SGFI National School Games (U-19) in 2024"],
+    tags: ["Competitive chess", "Event management", "Leadership"], photos: "chess" }
+];
+
+
 
 const RESEARCH = [
   { st: "pub", stl: "Published · 2025", title: "Accuracy and Execution Time in Fake News Detection: Logistic Regression vs Naïve Bayes", sub: "R. Mallavarapu", ven: "IJRASET · Vol 13, Issue II", url: "https://doi.org/10.22214/ijraset.2025.67116", img: "certificates/paper-ijraset-cover.jpg" },
@@ -450,6 +534,34 @@ const CERTS = [
 /* ============================ RENDER ============================ */
 const { $, $$, esc } = Site;
 $("#hw").innerHTML = HARDWARE.map((h, i) => `<div class="hwc ${h.star ? "star" : ""}" data-reveal data-delay="${(i % 4) * .06}"><div class="top"><span class="chip">${esc(h.ic)}</span><span class="rank">${String(i + 1).padStart(2, "0")}</span></div><span class="models">${esc(h.m)}</span><h3>${esc(h.n)}</h3><p>${esc(h.p)}</p></div>`).join("");
+function gallery(folder, n = 3) {
+  return `<div class="pgal">${Array.from({ length: n }, (_, k) => `<div class="ph" data-src="images/${folder}/${k + 1}.jpg"><span class="soon"><i>◐</i>Photo coming soon</span><img src="images/${folder}/${k + 1}.jpg?v=1" alt="" loading="lazy" onload="this.parentNode.classList.add('has')" onerror="this.remove()"></div>`).join("")}</div>`;
+}
+function place(x) {
+  const links = (x.links || []).map(([l, u], k) => `<a class="btn ${k ? "line" : "solid"}" href="${esc(u)}" ${/^https?:/.test(u) ? 'target="_blank" rel="noopener"' : ""}>${esc(l)} <span class="arr">→</span></a>`).join("")
+    + (x.cert ? `<button class="btn line" data-cert="${esc(x.cert)}" data-title="${esc(x.h)}">Certificate <span class="arr">→</span></button>` : "");
+  return `<article class="place ${x.blue ? "blue" : ""} ${x.rev ? "rev" : ""}" id="${x.id}" data-reveal>
+    <div class="ptext">
+      <div class="top"><span class="pill">${esc(x.when)}</span><span class="label">${esc(x.where)}</span></div>
+      <h3>${esc(x.h)}</h3>
+      <div class="role">${esc(x.role)}</div>
+      <p class="plain">${esc(x.plain)}</p>
+      ${(x.sub || []).map(([a, b]) => `<div><h5>${esc(a)}</h5><p style="font-size:15px;opacity:.85;margin-top:6px">${esc(b)}</p></div>`).join("")}
+      <div><h5>What I did</h5><ul style="margin-top:10px">${x.did.map(d => `<li>${esc(d)}</li>`).join("")}</ul></div>
+      <div class="tags">${x.tags.map(t => `<span class="pill">${esc(t)}</span>`).join("")}</div>
+      ${links ? `<div class="links">${links}</div>` : ""}
+    </div>
+    ${gallery(x.photos)}
+  </article>`;
+}
+$("#internList").innerHTML = INTERNSHIPS.map(place).join("");
+$("#schoolList").innerHTML = SCHOOLS.map(place).join("");
+$("#chessList").innerHTML = CHESS.map(place).join("");
+$("#chessGrid").innerHTML = CHESS_RESULTS.map((c, i) => `<div class="ctile ${c.hi ? "hi" : ""}" data-reveal data-delay="${(i % 4) * .05}"><span>${esc(c.y)}</span><b>${esc(c.b)}</b><p>${esc(c.t)}</p></div>`).join("");
+document.addEventListener("click", e => {
+  const ph = e.target.closest(".ph.has"); if (ph) Site.openLightbox({ src: ph.dataset.src, title: ph.closest(".place").querySelector("h3").textContent, sub: "" });
+  const cb = e.target.closest("[data-cert]"); if (cb) Site.openLightbox({ src: `certificates/${cb.dataset.cert}.jpg`, title: cb.dataset.title + " certificate", sub: "" });
+});
 $("#beyondGrid").innerHTML = BEYOND.map((b, i) => `<div class="bx" data-reveal data-delay="${(i % 3) * .06}"><span class="label accent">${esc(b.c)}</span><h4>${esc(b.t)}</h4><p>${esc(b.p)}</p></div>`).join("");
 $("#mq").innerHTML = [...MARQUEE, ...MARQUEE].map(m => `<span>${esc(m)}</span>`).join("");
 

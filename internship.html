@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0B'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%23FF2B2B'%3ERM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=202612220952">
+<link rel="stylesheet" href="assets/style.css?v=202612221350">
 <style>
 .ihero{min-height:100svh;padding:120px var(--pad) 40px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
 .ihero .t{font-size:clamp(52px,11vw,180px);font-weight:800;letter-spacing:-.06em;line-height:.84}
@@ -122,6 +122,15 @@
 .packet button{min-width:0}
 @media(max-width:980px){.toc{display:none!important}}
 @media(max-width:600px){.packet{flex-wrap:wrap}.packet button{flex:1 1 45%;border-bottom:1px solid #0000002a}}
+.igal{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(200px,22vw,320px);gap:10px}
+.igal .ph:first-child{grid-column:span 2;grid-row:span 2}
+@media(max-width:760px){.igal{grid-template-columns:1fr 1fr}.igal .ph:first-child{grid-column:span 2;grid-row:span 1}}
+.ph{position:relative;border-radius:20px;overflow:hidden;background:repeating-linear-gradient(135deg,#ffffff07 0 12px,transparent 12px 24px),#131315;cursor:zoom-in}
+.ph .soon{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#ffffff55}
+.ph .soon i{font-style:normal;font-size:26px;opacity:.6}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.ph:hover img{transform:scale(1.05)}
+.ph:not(.has){cursor:default}
 .nextup{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:760px){.nextup{grid-template-columns:1fr}}
 .nextup > div{border-radius:var(--r);padding:clamp(24px,3vw,40px);border:1px solid var(--line);background:var(--paper2)}
@@ -129,7 +138,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="assets/main.js?v=202612220952" defer></script>
+<script src="assets/main.js?v=202612221350" defer></script>
 </head>
 <body>
 <div class="preloader" aria-hidden="true"><div class="pl-top label"><span>Ritwik Mallavarapu</span><span>Internship</span></div><div class="label" style="color:var(--muted)">Booting up…</div><div class="pl-count">000</div><div class="pl-bar"></div></div>
@@ -137,7 +146,7 @@
 
 <header class="header">
   <a href="index.html" class="logo">RM<span class="serif" style="font-size:20px">©</span></a>
-  <nav><a href="index.html">Home</a><a href="#story">The story</a><a href="#chapters">Chapters</a><a href="#fixes">Debugging</a><a href="#skills">Skills</a></nav>
+  <nav><a href="index.html#internships">← Internships</a><a href="#story">The story</a><a href="#chapters">Chapters</a><a href="#photos">Photos</a><a href="#fixes">Debugging</a><a href="#skills">Skills</a></nav>
   <a href="#contact" class="cta">Let's talk</a>
   <button class="menu-btn">Menu</button>
 </header>
@@ -222,6 +231,12 @@
   </div>
 </section>
 
+<!-- PHOTOS -->
+<section class="sec wrap" id="photos" style="padding-top:0">
+  <div class="sec-top"><h2 class="h-l" data-split>From the<br><span class="serif accent">bench</span></h2><p class="lead muted" data-reveal>Boards, setups and test runs from the internship.</p></div>
+  <div class="igal" id="igal"></div>
+</section>
+
 <!-- DEBUGGING -->
 <section class="sec wrap" id="fixes" style="padding-top:0">
   <div class="sec-top">
@@ -266,6 +281,8 @@
   </div>
   <div class="footer" style="color:#E3E9FF;border-color:#ffffff33"><span>© <span data-year></span> Ritwik Mallavarapu</span><div class="flinks" data-links="footer"></div></div>
 </section>
+
+<div class="lightbox" role="dialog" aria-modal="true"><button class="x" aria-label="Close">×</button><figure><img alt=""><figcaption></figcaption></figure></div>
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
@@ -362,6 +379,8 @@ $$("#socmap .blk").forEach(b => b.addEventListener("click", () => { $$("#socmap 
 $$("#packet button, #socmap .blk").forEach(b => b.addEventListener("pointerenter", () => b.click()));
 new IntersectionObserver(([e], o) => { if (e.isIntersecting) { $("#rssi").classList.add("in"); o.disconnect(); } }, { threshold: .4 }).observe($("#rssi"));
 
+$("#igal").innerHTML = Array.from({ length: 6 }, (_, k) => `<div class="ph" data-src="images/entra/${k + 1}.jpg"><span class="soon"><i>◐</i>Photo coming soon</span><img src="images/entra/${k + 1}.jpg?v=1" alt="" loading="lazy" onload="this.parentNode.classList.add('has')" onerror="this.remove()"></div>`).join("");
+document.addEventListener("click", e => { const ph = e.target.closest(".ph.has"); if (ph) Site.openLightbox({ src: ph.dataset.src, title: "Entra Innovations", sub: "" }); });
 $("#fixgrid").innerHTML = FIXES.map(([p, s], i) => `<div class="fix" data-reveal data-delay="${(i % 3) * .06}"><div class="p">${esc(p)}</div><div class="s">${esc(s)}</div></div>`).join("");
 
 // table of contents: highlight + progress
