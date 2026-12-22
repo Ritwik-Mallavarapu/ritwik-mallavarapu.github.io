@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chess — Ritwik Mallavarapu</title>
+<meta name="description" content="Ritwik Mallavarapu's chess: FIDE-rated player (ID 25683250), national school championships, state championships and tournament organiser.">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0B'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23FF2B2B'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=202612221406">
+<style>
+:root{--sq-l:#E9E6DE;--sq-d:#1D4BFF}
+/* checkered page texture */
+.checker{background-image:linear-gradient(45deg,#ffffff06 25%,transparent 25%,transparent 75%,#ffffff06 75%),linear-gradient(45deg,#ffffff06 25%,transparent 25%,transparent 75%,#ffffff06 75%);background-size:80px 80px;background-position:0 0,40px 40px}
+.move{font:500 13px var(--mono);color:var(--red);letter-spacing:.06em}
+/* hero */
+.chero{min-height:100svh;padding:110px var(--pad) 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,80px);align-items:center}
+@media(max-width:960px){.chero{grid-template-columns:1fr}}
+.chero h1{font-size:clamp(80px,15vw,230px);font-weight:800;letter-spacing:-.07em;line-height:.8}
+.chero h1 .serif{font-weight:400;color:var(--red)}
+.chero .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+/* board */
+.boardwrap{position:relative}
+.board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;width:100%;max-width:560px;margin-left:auto;border-radius:14px;overflow:hidden;box-shadow:0 40px 120px -30px #1d4bff88;border:6px solid #141416}
+.sq{position:relative;display:grid;place-items:center;font-size:clamp(26px,4.6vw,56px);line-height:1;user-select:none;transition:background .3s}
+.sq.l{background:var(--sq-l)}.sq.d{background:var(--sq-d)}
+.sq.from{box-shadow:inset 0 0 0 999px #ff2b2b55}.sq.to{box-shadow:inset 0 0 0 999px #ff2b2b99}
+.sq .p{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.sq.to .p{animation:land .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes land{from{transform:scale(1.35)}}
+.pw{color:#fff;text-shadow:0 0 2px #000,0 0 1px #000,0 2px 6px #0007}
+.pb{color:#0A0A0B;text-shadow:0 0 1px #fff,0 0 3px #ffffffcc,0 1px 4px #fff8}
+.sq .coord{position:absolute;font:600 10px var(--mono);opacity:.55}
+.sq .rk{left:4px;top:3px}.sq .fl{right:4px;bottom:2px}
+.sq.l .coord{color:#1D4BFF}.sq.d .coord{color:#fff}
+.boardcap{display:flex;justify-content:space-between;gap:12px;margin:14px 0 0 auto;max-width:560px;font:500 12px var(--mono);color:var(--muted)}
+.boardcap b{color:var(--ink);font-weight:600}
+/* ratings */
+.ratings{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.ratings{grid-template-columns:1fr}}
+.rcard{border-radius:var(--r);padding:clamp(24px,3vw,36px);border:1px solid var(--line);background:var(--paper2);position:relative;overflow:hidden}
+.rcard .pc{position:absolute;right:-10px;bottom:-30px;font-size:180px;opacity:.08;line-height:1}
+.rcard b{display:block;font-size:clamp(64px,8vw,120px);font-weight:800;letter-spacing:-.06em;line-height:.85}
+.rcard .lbl{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.rcard p{margin-top:12px;color:#d6d5d0;font-size:15px}
+.rcard.hi{background:var(--blue);border-color:transparent;color:#fff}.rcard.hi .lbl,.rcard.hi p{color:#E3E9FF}
+.chart{margin-top:22px;border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,32px);background:var(--paper2)}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:10px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:8px;vertical-align:middle}
+/* scoresheet */
+.sheet{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.srow{display:grid;grid-template-columns:56px 1.6fr 150px 110px 110px 100px;gap:16px;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line);transition:background .3s}
+.srow:last-child{border-bottom:0}
+.srow:not(.head):hover{background:#ffffff08}
+.srow.head{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:#ffffff06}
+.srow .n{font:600 14px var(--mono);color:var(--red)}
+.srow h4{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.srow h4 small{display:block;font-size:13px;color:var(--muted);font-weight:500;margin-top:2px}
+.srow .score{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.srow .chg{font:600 14px var(--mono)}
+.srow .chg.up{color:#7CFF9E}.srow .chg.down{color:var(--red)}
+.srow .fmt{font:500 12px var(--mono);color:var(--muted)}
+.fmt .tag{display:inline-block;padding:3px 8px;border-radius:6px;border:1px solid var(--line)}
+.fmt .tag.std{border-color:#6E8BFF;color:#9fb2ff}.fmt .tag.rpd{border-color:#ff2b2b88;color:#ff8a8a}.fmt .tag.nr{border-color:#ffffff40}
+@media(max-width:900px){.srow{grid-template-columns:40px 1fr auto;gap:8px 12px}.srow.head{display:none}.srow .fmt{grid-column:2}.srow .date{grid-column:2;font-size:13px;color:var(--muted)}.srow .chg{grid-column:3;grid-row:2}}
+/* placements */
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr 1fr}}
+.ctile{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--paper2);display:flex;flex-direction:column;gap:10px;min-height:170px;position:relative;overflow:hidden}
+.ctile::after{content:attr(data-pc);position:absolute;right:10px;top:6px;font-size:44px;opacity:.12}
+.ctile b{font-size:clamp(40px,4.4vw,64px);font-weight:800;letter-spacing:-.05em;line-height:.9}
+.ctile p{font-size:15px;color:#d6d5d0;line-height:1.35;margin-top:auto}
+.ctile span{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ctile.hi{background:var(--red);border-color:transparent;color:#0A0A0B}.ctile.hi p{color:#1a0505}.ctile.hi span{color:#3a0b0b}
+/* organiser */
+.org{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.org{grid-template-columns:1fr}}
+.og{border-radius:var(--r);padding:clamp(24px,3vw,36px);border:1px solid var(--line);background:var(--paper2)}
+.og b{font-size:clamp(48px,6vw,90px);font-weight:800;letter-spacing:-.06em;line-height:.85;display:block}
+.og h4{font-size:20px;font-weight:600;margin:14px 0 8px;letter-spacing:-.02em}
+.og p{color:#cfcec9;font-size:15.5px}
+.og.blue{background:var(--blue);border-color:transparent;color:#fff}.og.blue p{color:#E3E9FF}
+/* photos */
+.igal{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(200px,22vw,320px);gap:10px}
+.igal .ph:first-child{grid-column:span 2;grid-row:span 2}
+@media(max-width:760px){.igal{grid-template-columns:1fr 1fr}.igal .ph:first-child{grid-column:span 2;grid-row:span 1}}
+.ph{position:relative;border-radius:20px;overflow:hidden;background:repeating-conic-gradient(#ffffff08 0 25%,transparent 0 50%) 0 0/48px 48px,#131315;cursor:zoom-in}
+.ph .soon{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#ffffff66}
+.ph .soon i{font-style:normal;font-size:34px;opacity:.6}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.ph:hover img{transform:scale(1.05)}
+.ph:not(.has){cursor:default}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="assets/main.js?v=202612221406" defer></script>
+</head>
+<body class="checker">
+<div class="preloader" aria-hidden="true"><div class="pl-top label"><span>Ritwik Mallavarapu</span><span>Chess</span></div><div class="label" style="color:var(--muted)">1. e4 …</div><div class="pl-count">000</div><div class="pl-bar"></div></div>
+<div class="cursor"><span></span></div>
+
+<header class="header">
+  <a href="index.html" class="logo">RM<span class="serif" style="font-size:20px">©</span></a>
+  <nav><a href="index.html">Home</a><a href="#ratings">Ratings</a><a href="#games">Tournaments</a><a href="#results">Results</a><a href="#organiser">Organiser</a><a href="#photos">Photos</a></nav>
+  <a href="#contact" class="cta">Let's talk</a>
+  <button class="menu-btn">Menu</button>
+</header>
+<div class="mobile-menu"><a href="index.html">Home</a><a href="#ratings">Ratings</a><a href="#games">Tournaments</a><a href="#results">Results</a><a href="#organiser">Organiser</a><a href="#photos">Photos</a></div>
+
+<!-- HERO -->
+<section class="chero" id="top">
+  <div>
+    <a href="index.html" class="label" data-cursor="back">← Back home</a>
+    <div class="move" style="margin:28px 0 14px">1. e4 — Opening</div>
+    <h1 data-split="now" data-delay=".1">Chess<span class="serif">.</span></h1>
+    <p class="lead" style="margin-top:26px;font-size:clamp(19px,1.8vw,25px);max-width:560px" data-reveal data-delay=".4">FIDE-rated player since 2023, national school championships in classical and team chess, and an organiser of tournaments with 400+ players.</p>
+    <div class="facts" data-reveal data-delay=".5">
+      <span class="pill">♟ FIDE ID 25683250</span><span class="pill">Standard 1666</span><span class="pill">Rapid 1606</span><span class="pill">India · Karnataka</span>
+    </div>
+    <div style="margin-top:30px;display:flex;gap:10px;flex-wrap:wrap" data-reveal data-delay=".6">
+      <a class="btn solid" href="https://ratings.fide.com/profile/25683250" target="_blank" rel="noopener" data-magnetic>FIDE profile <span class="arr">→</span></a>
+      <a class="btn line" href="#games" data-magnetic>Tournament record <span class="arr">→</span></a>
+    </div>
+  </div>
+  <div class="boardwrap" data-reveal data-delay=".3">
+    <div class="board" id="board" aria-label="Animated chessboard replaying a classic game"></div>
+    <div class="boardcap"><span><b>Morphy's Opera Game</b> · Paris, 1858 · replaying</span><span id="mv">—</span></div>
+  </div>
+</section>
+
+<!-- RATINGS -->
+<section class="sec wrap" id="ratings" style="padding-top:clamp(60px,8vw,100px)">
+  <div class="sec-top">
+    <div><div class="move">2. Nf3 — Ratings</div><h2 class="h-l" data-split style="margin-top:10px">FIDE<br><span class="serif accent">ratings</span></h2></div>
+    <p class="lead muted" data-reveal>Official ratings from the International Chess Federation. Listed as inactive since my last rated event in 2024.</p>
+  </div>
+  <div class="ratings">
+    <div class="rcard hi" data-reveal><span class="pc">♛</span><span class="lbl">Standard · classical</span><b data-count="1666">0</b><p>Peak 1670 (Mar 2024). 24 rated games across national and state championships.</p></div>
+    <div class="rcard" data-reveal data-delay=".08"><span class="pc">♞</span><span class="lbl">Rapid</span><b data-count="1606">0</b><p>17 rated games in open and team rapid events.</p></div>
+    <div class="rcard" data-reveal data-delay=".16"><span class="pc">♟</span><span class="lbl">Blitz</span><b>—</b><p>Not rated yet.</p></div>
+  </div>
+  <div class="chart" data-reveal>
+    <div class="legend"><span><i style="background:#1D4BFF"></i>Standard</span><span><i style="background:#FF2B2B"></i>Rapid</span></div>
+    <svg id="chart" viewBox="0 0 900 300" role="img" aria-label="Rating history chart"></svg>
+    <p class="note">The jump in March 2024 is FIDE's one-off adjustment that raised every rating below 2000, not games played that month.</p>
+  </div>
+</section>
+
+<!-- TOURNAMENTS -->
+<section class="sec wrap" id="games" style="padding-top:0">
+  <div class="sec-top">
+    <div><div class="move">3. d4 — The record</div><h2 class="h-l" data-split style="margin-top:10px">Tournament<br><span class="serif accent">scoresheet</span></h2></div>
+    <p class="lead muted" data-reveal>Every FIDE-rated event, plus the national school games. Scores count rated games only.</p>
+  </div>
+  <div class="sheet" id="sheet" data-reveal></div>
+</section>
+
+<!-- RESULTS -->
+<section class="sec wrap" id="results" style="padding-top:0">
+  <div class="sec-top">
+    <div><div class="move">4. Bc4 — Results</div><h2 class="h-l" data-split style="margin-top:10px">Placings &amp;<br><span class="serif accent">podiums</span></h2></div>
+  </div>
+  <div class="cgrid" id="cgrid"></div>
+</section>
+
+<!-- ORGANISER -->
+<section class="sec wrap" id="organiser" style="padding-top:0">
+  <div class="sec-top">
+    <div><div class="move">5. O-O — Off the board</div><h2 class="h-l" data-split style="margin-top:10px">Tournament<br><span class="serif accent">organiser</span></h2></div>
+    <p class="lead muted" data-reveal>Pairings, time controls, venues and volunteers: running events is its own kind of strategy.</p>
+  </div>
+  <div class="org">
+    <div class="og blue" data-reveal><b data-count="400" data-suffix="+">0</b><h4>Head organiser, school tournament (2024)</h4><p>Registration, venue setup, equipment and logistics, leading 2 co-heads and 20 volunteers.</p></div>
+    <div class="og" data-reveal data-delay=".08"><b data-count="25">0</b><h4>Tournament organiser (2024)</h4><p>Ran a smaller event end to end: match coordination, time control and scorekeeping.</p></div>
+    <div class="og" data-reveal data-delay=".16"><b>OC</b><h4>Valour '23, GEAR sports fest</h4><p>Chess organising committee for the school's inter-school sports fest.</p></div>
+  </div>
+</section>
+
+<!-- PHOTOS -->
+<section class="sec wrap" id="photos" style="padding-top:0">
+  <div class="sec-top">
+    <div><div class="move">6. Qb3 — Gallery</div><h2 class="h-l" data-split style="margin-top:10px">Over the<br><span class="serif accent">board</span></h2></div>
+  </div>
+  <div class="igal" id="igal"></div>
+</section>
+
+<!-- CONTACT -->
+<section class="dark" id="contact">
+  <div class="wrap" style="padding-block:clamp(80px,10vw,140px) 40px">
+    <div class="label" style="margin-bottom:20px">( 17. Rd8# )</div>
+    <h2 class="h-l" data-split>Fancy a game,<br><span class="serif">or a chat?</span></h2>
+    <p class="lead" style="color:#E3E9FF;margin:24px 0 36px">Always happy to talk chess, electronics or anything in between.</p>
+    <div class="lcards" data-links="cards"></div>
+  </div>
+  <div class="footer" style="color:#E3E9FF;border-color:#ffffff33"><span>© <span data-year></span> Ritwik Mallavarapu</span><div class="flinks" data-links="footer"></div></div>
+</section>
+
+<div class="lightbox" role="dialog" aria-modal="true"><button class="x" aria-label="Close">×</button><figure><img alt=""><figcaption></figcaption></figure></div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+const { $, $$, esc } = Site;
+
+/* ---------- FIDE-rated events (from ratings.fide.com) + national school games ---------- */
+const EVENTS = [
+  { d: "Aug 2024", e: "Karnataka State U-19 Open FIDE Rating Championship", c: "Hassan", f: "std", s: "5/8", chg: -4.0 },
+  { d: "Nov 2024", e: "68th National School Games (SGFI), Chess U-19", c: "Kolkata", f: "nr", s: "4.5/6", note: "Nationals" },
+  { d: "Aug 2023", e: "Karnataka State U-15 Open FIDE Rating Championship", c: "Kalaburagi", f: "std", s: "5.5/8", chg: 26.4 },
+  { d: "Jun 2023", e: "1st National Schools Team Chess Championship (U-18)", c: "Puducherry", f: "rpd", s: "3.5/5", chg: 13.6 },
+  { d: "Apr 2023", e: "4th ICA Open Rapid FIDE Rating Tournament", c: "Bengaluru", f: "rpd", s: "3/6", chg: 69.2 },
+  { d: "Feb 2023", e: "ICC International FIDE Rapid Rating Tournament, 2nd edition", c: "Coimbatore", f: "rpd", s: "3/6", chg: -25.6 },
+  { d: "Jan 2023", e: "11th National Schools U-15 Chess Championship", c: "Krishnagiri", f: "std", s: "4.5/8", chg: 61.6, note: "First FIDE rating" }
+];
+const F = { std: "Standard", rpd: "Rapid", nr: "Not rated" };
+$("#sheet").innerHTML = `<div class="srow head"><span>#</span><span>Event</span><span>Date</span><span>Format</span><span>Score</span><span>Rating ±</span></div>` +
+  EVENTS.map((x, i) => `<div class="srow"><span class="n">${EVENTS.length - i}.</span>
+    <h4>${esc(x.e)}<small>${esc(x.c)}${x.note ? " · " + esc(x.note) : ""}</small></h4>
+    <span class="date mono">${esc(x.d)}</span>
+    <span class="fmt"><span class="tag ${x.f}">${F[x.f]}</span></span>
+    <span class="score">${esc(x.s)}</span>
+    <span class="chg ${x.chg > 0 ? "up" : x.chg < 0 ? "down" : ""}">${x.chg == null ? "—" : (x.chg > 0 ? "+" : "") + x.chg.toFixed(1)}</span></div>`).join("");
+
+/* ---------- placings ---------- */
+const RES = [
+  { b: "4.5/6", t: "68th National School Games (SGFI), U-19, Kolkata", y: "2024 · Nationals", pc: "♛", hi: true },
+  { b: "77th", t: "U-15 National Chess Championship", y: "National", pc: "♚" },
+  { b: "9th", t: "Karnataka State Schools Chess, U-15", y: "State", pc: "♜" },
+  { b: "2nd", t: "Inter-school tournament, National Public School HSR", y: "2022 · Inter-school", pc: "♝" },
+  { b: "1st", t: "Annual Sports Day chess, GEAR", y: "School", pc: "♞" },
+  { b: "3rd", t: "Intra-school team tournament", y: "School", pc: "♟" },
+  { b: "4th", t: "Intra-school U-17", y: "School", pc: "♟" },
+  { b: "6th", t: "ISSO chess tournament", y: "Inter-school", pc: "♟" }
+];
+$("#cgrid").innerHTML = RES.map((c, i) => `<div class="ctile ${c.hi ? "hi" : ""}" data-pc="${c.pc}" data-reveal data-delay="${(i % 4) * .05}"><span>${esc(c.y)}</span><b>${esc(c.b)}</b><p>${esc(c.t)}</p></div>`).join("");
+
+/* ---------- rating chart ---------- */
+(() => {
+  const months = ["Feb 23", "Mar 23", "Jun 23", "Aug 23", "Sep 23", "Mar 24", "Sep 24", "Dec 26"];
+  const std = [1362, 1424, 1424, 1424, 1450, 1670, 1666, 1666];
+  const rpd = [1286, 1260, 1329, 1343, 1343, 1606, 1606, 1606];
+  const W = 900, H = 300, L = 56, R = 20, T = 20, B = 40, lo = 1200, hi = 1750;
+  const x = i => L + i * (W - L - R) / (months.length - 1), y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  let g = "";
+  for (let v = 1200; v <= 1700; v += 100) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#ffffff14"/><text x="${L - 10}" y="${y(v) + 4}" fill="#8E8D89" font-family="JetBrains Mono" font-size="11" text-anchor="end">${v}</text>`;
+  months.forEach((m, i) => g += `<text x="${x(i)}" y="${H - 12}" fill="#8E8D89" font-family="JetBrains Mono" font-size="11" text-anchor="middle">${m}</text>`);
+  g += `<rect x="${x(4) + 6}" y="${T}" width="${x(5) - x(4) - 12}" height="${H - T - B}" fill="#ffffff06" rx="6"/><text x="${(x(4) + x(5)) / 2}" y="${T + 16}" fill="#8E8D89" font-family="JetBrains Mono" font-size="10" text-anchor="middle">FIDE adjustment</text>`;
+  const path = (a, col) => { const d = a.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join(" "); return `<path d="${d}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round" class="ln" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1"/>` + a.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="4.5" fill="#0A0A0B" stroke="${col}" stroke-width="2.5"/>`).join("") + `<text x="${x(a.length - 1) - 4}" y="${y(a[a.length - 1]) - 12}" fill="${col}" font-family="JetBrains Mono" font-size="13" font-weight="600" text-anchor="end">${a[a.length - 1]}</text>`; };
+  $("#chart").innerHTML = g + path(std, "#1D4BFF") + path(rpd, "#FF2B2B");
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { $$("#chart .ln").forEach(p => { p.style.transition = "stroke-dashoffset 2s cubic-bezier(.2,.8,.2,1)"; p.style.strokeDashoffset = 0; }); o.disconnect(); } }, { threshold: .4 }).observe($("#chart"));
+})();
+
+/* ---------- animated board: Morphy vs Duke of Brunswick & Count Isouard, Paris 1858 ---------- */
+(() => {
+  const start = ["rnbqkbnr", "pppppppp", "........", "........", "........", "........", "PPPPPPPP", "RNBQKBNR"];
+  const G = { K: "♚", Q: "♛", R: "♜", B: "♝", N: "♞", P: "♟" };
+  const SAN = ["e4","e5","Nf3","d6","d4","Bg4","dxe5","Bxf3","Qxf3","dxe5","Bc4","Nf6","Qb3","Qe7","Nc3","c6","Bg5","b5","Nxb5","cxb5","Bxb5+","Nbd7","O-O-O","Rd8","Rxd7","Rxd7","Rd1","Qe6","Bxd7+","Nxd7","Qb8+","Nxb8","Rd8#"];
+  const UCI = ["e2e4","e7e5","g1f3","d7d6","d2d4","c8g4","d4e5","g4f3","d1f3","d6e5","f1c4","g8f6","f3b3","d8e7","b1c3","c7c6","c1g5","b7b5","c3b5","c6b5","c4b5","b8d7","e1c1","a8d8","d1d7","d8d7","h1d1","e7e6","b5d7","f6d7","b3b8","d7b8","d1d8"];
+  const board = $("#board"); let pos, k = 0;
+  const idx = s => [8 - +s[1], s.charCodeAt(0) - 97];
+  function reset() { pos = start.map(r => r.split("")); k = 0; }
+  function draw(from, to) {
+    let h = "";
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+      const p = pos[r][c], light = (r + c) % 2 === 0, name = String.fromCharCode(97 + c) + (8 - r);
+      const cls = name === from ? "from" : name === to ? "to" : "";
+      h += `<div class="sq ${light ? "l" : "d"} ${cls}">${c === 0 ? `<span class="coord rk">${8 - r}</span>` : ""}${r === 7 ? `<span class="coord fl">${String.fromCharCode(97 + c)}</span>` : ""}${p !== "." ? `<span class="p ${p === p.toUpperCase() ? "pw" : "pb"}">${G[p.toUpperCase()]}</span>` : ""}</div>`;
+    }
+    board.innerHTML = h;
+  }
+  function step() {
+    if (k >= UCI.length) { setTimeout(() => { reset(); draw(); $("#mv").textContent = "—"; setTimeout(step, 1200); }, 3200); return; }
+    const m = UCI[k], [fr, fc] = idx(m.slice(0, 2)), [tr, tc] = idx(m.slice(2, 4));
+    pos[tr][tc] = pos[fr][fc]; pos[fr][fc] = ".";
+    if (m === "e1c1") { pos[7][3] = pos[7][0]; pos[7][0] = "."; }
+    $("#mv").textContent = `${Math.floor(k / 2) + 1}.${k % 2 ? ".." : ""} ${SAN[k]}`;
+    draw(m.slice(0, 2), m.slice(2, 4)); k++;
+    setTimeout(step, k >= UCI.length ? 400 : 1100);
+  }
+  reset(); draw();
+  if (!Site.reduced) setTimeout(step, 1600);
+})();
+
+/* ---------- photos ---------- */
+$("#igal").innerHTML = Array.from({ length: 6 }, (_, k) => `<div class="ph" data-src="images/chess/${k + 1}.jpg"><span class="soon"><i>♞</i>Photo coming soon</span><img src="images/chess/${k + 1}.jpg?v=1" alt="" loading="lazy" onload="this.parentNode.classList.add('has')" onerror="this.remove()"></div>`).join("");
+document.addEventListener("click", e => { const ph = e.target.closest(".ph.has"); if (ph) Site.openLightbox({ src: ph.dataset.src, title: "Chess", sub: "" }); });
+});
+</script>
+</body>
+</html>

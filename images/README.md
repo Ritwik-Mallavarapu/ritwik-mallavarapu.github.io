@@ -10,6 +10,6 @@ Any slot without a photo shows a "Photo coming soon" placeholder, so you can add
 | `plaeto/` | Home → Internships → Plaeto | 3 |
 | `indus/` | Home → School → Indus International School | 3 |
 | `gear/` | Home → School → GEAR Innovative International School | 3 |
-| `chess/` | Home → Chess | 3 |
+| `chess/` | Chess page gallery (1–6) and Home → Chess (1–3) | 6 |
 
 Slot `1.jpg` is the big photo; `2.jpg` and `3.jpg` are the two smaller ones.
